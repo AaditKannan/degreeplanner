@@ -1,4 +1,4 @@
-import { LayoutDashboard, ClipboardCheck, Calendar, BookOpen, Map, Settings, ChevronLeft, ChevronRight } from 'lucide-react';
+import { LayoutDashboard, ClipboardCheck, Calendar, BookOpen, Map, Settings, Menu, X, GraduationCap } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useState } from 'react';
 
@@ -13,53 +13,49 @@ const NAV_ITEMS = [
 
 export default function Sidebar() {
   const { state, dispatch } = useApp();
-  const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { activePage, darkMode } = state.settings;
-
-  const bgClass = darkMode ? 'bg-[#0f0f0f] border-[#1e1e1e]' : 'bg-[#ede9e3] border-[#d6d3cd]';
-  const hoverClass = darkMode ? 'hover:bg-[#1a1a1a]' : 'hover:bg-[#e5e1db]';
-  const activeClass = darkMode ? 'bg-[#1a1a1a] text-white' : 'bg-[#e5e1db] text-[#1a202c]';
-  const textClass = darkMode ? 'text-[#94a3b8]' : 'text-[#64748b]';
 
   return (
     <>
       {/* Mobile hamburger */}
       <button
-        className={`fixed top-4 left-4 z-50 p-2 rounded-lg md:hidden ${bgClass} border`}
+        className={`fixed top-3.5 left-4 z-50 p-2 rounded-lg md:hidden transition-colors
+          ${darkMode ? 'bg-[#141414] text-[#e2e8f0] hover:bg-[#1e1e1e]' : 'bg-[#ede9e3] text-[#1a202c] hover:bg-[#e5e1db]'}
+        `}
         onClick={() => setMobileOpen(!mobileOpen)}
       >
-        <BookOpen size={20} />
+        {mobileOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
 
       {/* Overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileOpen(false)} />
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden" onClick={() => setMobileOpen(false)} />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 h-full z-40 border-r transition-all duration-200 flex flex-col
-          ${bgClass}
-          ${collapsed ? 'w-16' : 'w-56'}
+        className={`fixed left-0 top-0 h-full z-40 w-60 flex flex-col transition-transform duration-300
+          ${darkMode ? 'bg-[#0c0c0c] border-r border-[#1a1a1a]' : 'bg-[#eae6e0] border-r border-[#d6d3cd]'}
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >
-        {/* Logo */}
-        <div className={`flex items-center gap-3 px-4 h-16 border-b ${darkMode ? 'border-[#1e1e1e]' : 'border-[#d6d3cd]'}`}>
-          {!collapsed && (
-            <span className="font-semibold text-lg tracking-tight">BearTracks</span>
-          )}
-          <button
-            className={`ml-auto p-1 rounded ${hoverClass} hidden md:block`}
-            onClick={() => setCollapsed(!collapsed)}
-          >
-            {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
-          </button>
+        {/* Logo area */}
+        <div className={`flex items-center gap-2.5 px-5 h-14 border-b ${darkMode ? 'border-[#1a1a1a]' : 'border-[#d6d3cd]'}`}>
+          <div className={`w-7 h-7 rounded-lg flex items-center justify-center ${darkMode ? 'bg-[#60a5fa]/10' : 'bg-[#3b82f6]/10'}`}>
+            <GraduationCap size={16} className="text-[#60a5fa]" />
+          </div>
+          <div>
+            <span className="font-semibold text-sm tracking-tight">BearTracks</span>
+            <span className={`block text-[10px] leading-none ${darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]'}`}>Degree Planner</span>
+          </div>
         </div>
 
         {/* Nav items */}
-        <nav className="flex-1 py-3 px-2 space-y-1">
+        <nav className="flex-1 py-4 px-3 space-y-0.5">
+          <p className={`text-[10px] font-medium uppercase tracking-wider px-3 mb-2 ${darkMode ? 'text-[#3a3a3a]' : 'text-[#b0aba3]'}`}>
+            Navigation
+          </p>
           {NAV_ITEMS.map(item => {
             const Icon = item.icon;
             const isActive = activePage === item.id;
@@ -70,27 +66,59 @@ export default function Sidebar() {
                   dispatch({ type: 'SET_PAGE', payload: item.id });
                   setMobileOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
-                  ${isActive ? activeClass : `${textClass} ${hoverClass}`}
-                  ${collapsed ? 'justify-center' : ''}
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-150
+                  ${isActive
+                    ? darkMode
+                      ? 'bg-[#1a1a1a] text-white shadow-sm shadow-black/20'
+                      : 'bg-[#e0dbd4] text-[#1a202c] shadow-sm shadow-black/5'
+                    : darkMode
+                      ? 'text-[#6b7280] hover:text-[#9ca3af] hover:bg-[#141414]'
+                      : 'text-[#78716c] hover:text-[#44403c] hover:bg-[#e5e1db]'
+                  }
                 `}
-                title={collapsed ? item.label : undefined}
               >
-                <Icon size={18} />
-                {!collapsed && <span>{item.label}</span>}
+                <Icon size={17} strokeWidth={isActive ? 2 : 1.5} />
+                <span>{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Unit counter */}
-        {!collapsed && (
-          <div className={`px-4 py-3 border-t ${darkMode ? 'border-[#1e1e1e]' : 'border-[#d6d3cd]'}`}>
-            <UnitCounter />
-          </div>
-        )}
+        {/* Bottom section */}
+        <div className={`px-4 py-4 border-t ${darkMode ? 'border-[#1a1a1a]' : 'border-[#d6d3cd]'} space-y-3`}>
+          {/* GPA */}
+          <GpaDisplay />
+          {/* Unit counter */}
+          <UnitCounter />
+        </div>
       </aside>
     </>
+  );
+}
+
+function GpaDisplay() {
+  const { state } = useApp();
+  const { darkMode } = state.settings;
+  const courses = Object.values(state.courses).filter(c => c.grade && c.status === 'completed' && !c.isAP);
+
+  const gradePoints = { 'A+': 4, 'A': 4, 'A-': 3.7, 'B+': 3.3, 'B': 3, 'B-': 2.7, 'C+': 2.3, 'C': 2, 'C-': 1.7, 'D+': 1.3, 'D': 1, 'D-': 0.7, 'F': 0 };
+
+  let totalPoints = 0, totalUnits = 0;
+  courses.forEach(c => {
+    const gp = gradePoints[c.grade];
+    if (gp !== undefined) {
+      totalPoints += gp * c.units;
+      totalUnits += c.units;
+    }
+  });
+
+  const gpa = totalUnits > 0 ? (totalPoints / totalUnits).toFixed(2) : '—';
+
+  return (
+    <div className="flex items-center justify-between">
+      <span className={`text-[11px] ${darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]'}`}>Cumulative GPA</span>
+      <span className="text-sm font-mono font-semibold">{gpa}</span>
+    </div>
   );
 }
 
@@ -99,25 +127,21 @@ function UnitCounter() {
   const { darkMode } = state.settings;
   const courses = Object.values(state.courses);
 
-  const completed = courses
-    .filter(c => c.status === 'completed')
-    .reduce((sum, c) => sum + c.units, 0);
-  const inProgress = courses
-    .filter(c => c.status === 'in-progress')
-    .reduce((sum, c) => sum + c.units, 0);
+  const completed = courses.filter(c => c.status === 'completed').reduce((s, c) => s + c.units, 0);
+  const inProgress = courses.filter(c => c.status === 'in-progress').reduce((s, c) => s + c.units, 0);
   const total = 120;
   const pct = Math.min(100, Math.round(((completed + inProgress) / total) * 100));
 
   return (
-    <div className="text-xs space-y-1.5">
-      <div className="flex justify-between">
-        <span className={darkMode ? 'text-[#94a3b8]' : 'text-[#64748b]'}>Units</span>
-        <span className="font-mono font-medium">{completed + inProgress} / {total}</span>
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between">
+        <span className={`text-[11px] ${darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]'}`}>Units Progress</span>
+        <span className="text-[11px] font-mono font-medium">{Math.round(completed + inProgress)} / {total}</span>
       </div>
-      <div className={`h-1.5 rounded-full ${darkMode ? 'bg-[#1e1e1e]' : 'bg-[#d6d3cd]'}`}>
+      <div className={`h-1.5 rounded-full overflow-hidden ${darkMode ? 'bg-[#1a1a1a]' : 'bg-[#d6d3cd]'}`}>
         <div
-          className="h-full rounded-full bg-meche transition-all duration-500"
-          style={{ width: `${pct}%` }}
+          className="h-full rounded-full transition-all duration-700 ease-out"
+          style={{ width: `${pct}%`, background: 'linear-gradient(90deg, #3b82f6, #60a5fa)' }}
         />
       </div>
     </div>

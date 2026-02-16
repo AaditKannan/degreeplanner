@@ -44,6 +44,7 @@ function buildInitialState() {
     settings: {
       darkMode: true,
       activePage: 'dashboard',
+      sidebarCollapsed: false,
     },
   };
 }
@@ -228,6 +229,9 @@ function appReducer(state, action) {
 
     case 'SET_PAGE':
       return { ...state, settings: { ...state.settings, activePage: action.payload } };
+
+    case 'TOGGLE_SIDEBAR':
+      return { ...state, settings: { ...state.settings, sidebarCollapsed: !state.settings.sidebarCollapsed } };
 
     case 'TOGGLE_DARK_MODE': {
       const newDarkMode = !state.settings.darkMode;

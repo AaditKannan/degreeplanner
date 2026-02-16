@@ -26,27 +26,25 @@ export default function App() {
     setShowModal(false);
   }
 
-  const bgClass = darkMode ? 'bg-[#0a0a0a] text-[#e2e8f0]' : 'bg-[#f5f2ee] text-[#1a202c]';
-
   return (
-    <div className={`min-h-screen ${bgClass}`}>
+    <div className={`min-h-screen ${darkMode ? 'bg-[#0a0a0a] text-[#e2e8f0]' : 'bg-[#f5f2ee] text-[#1a202c]'}`}>
       <Sidebar />
 
-      {/* Main content area — offset by sidebar width */}
-      <div className="md:ml-56 flex flex-col min-h-screen">
+      <div className="md:ml-60 flex flex-col min-h-screen">
         <TopBar onQuickAdd={() => openModal()} />
 
-        <main className="flex-1 px-6 py-6 max-w-5xl w-full mx-auto">
-          {activePage === 'dashboard' && <Dashboard onEditCourse={openModal} />}
-          {activePage === 'requirements' && <Requirements onEditCourse={openModal} />}
-          {activePage === 'schedule' && <Schedule onEditCourse={openModal} />}
-          {activePage === 'coursebank' && <CourseBank onEditCourse={openModal} />}
-          {activePage === 'planner' && <Planner onEditCourse={openModal} />}
-          {activePage === 'settings' && <SettingsPage />}
+        <main className="flex-1 p-5 md:p-8 overflow-x-hidden">
+          <div className="max-w-6xl mx-auto">
+            {activePage === 'dashboard' && <Dashboard onEditCourse={openModal} />}
+            {activePage === 'requirements' && <Requirements onEditCourse={openModal} />}
+            {activePage === 'schedule' && <Schedule onEditCourse={openModal} />}
+            {activePage === 'coursebank' && <CourseBank onEditCourse={openModal} />}
+            {activePage === 'planner' && <Planner onEditCourse={openModal} />}
+            {activePage === 'settings' && <SettingsPage />}
+          </div>
         </main>
       </div>
 
-      {/* Course modal */}
       {showModal && (
         <CourseModal course={modalCourse} onClose={closeModal} />
       )}
