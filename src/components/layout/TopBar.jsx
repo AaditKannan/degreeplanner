@@ -28,20 +28,26 @@ export default function TopBar({ onQuickAdd }) {
     : null;
 
   return (
-    <header className={`sticky top-0 z-30 h-16 flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 glass-card
-      ${darkMode ? 'bg-[#09090b]/80 border-b border-[#27272a]' : 'bg-[#fafaf9]/80 border-b border-[#e4e4e7]'}
+    <header className={`sticky top-0 z-30 h-16 flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 backdrop-blur-md
+      ${darkMode ? 'bg-[#0f1115]/80 border-b border-[#1e2736]' : 'bg-[#f8fafc]/80 border-b border-[#e2e8f0]'}
     `}>
       <div className="flex items-center gap-4 pl-12 lg:pl-0">
         <div>
-          <h1 className="text-lg font-bold leading-tight">{PAGE_TITLES[activePage] || ''}</h1>
-          <p className={`text-xs ${darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]'} hidden sm:block`}>
+          <h1 className={`text-2xl font-bold leading-tight ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>
+            {PAGE_TITLES[activePage] || ''}
+          </h1>
+          <p
+            className={`hidden sm:block ${darkMode ? 'text-[#64748b]' : 'text-[#475569]'}`}
+            style={{ fontSize: '13px' }}
+          >
             {PAGE_DESCRIPTIONS[activePage] || ''}
           </p>
         </div>
         {currentSemester && (
-          <span className={`text-xs font-medium px-2.5 py-1 rounded-lg hidden sm:inline-block
-            ${darkMode ? 'bg-[#60a5fa]/10 text-[#60a5fa]' : 'bg-[#3b82f6]/10 text-[#3b82f6]'}
-          `}>
+          <span
+            className="font-medium px-2.5 py-1 rounded-full hidden sm:inline-block bg-[#3b82f6]/10 text-[#3b82f6]"
+            style={{ fontSize: '12px' }}
+          >
             {currentSemester.name}
           </span>
         )}
@@ -50,11 +56,9 @@ export default function TopBar({ onQuickAdd }) {
       <div className="flex items-center gap-2">
         <button
           onClick={onQuickAdd}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all
-            ${darkMode
-              ? 'bg-[#60a5fa] text-[#09090b] hover:bg-[#93c5fd] shadow-lg shadow-[#60a5fa]/20'
-              : 'bg-[#3b82f6] text-white hover:bg-[#2563eb] shadow-lg shadow-[#3b82f6]/20'}
-          `}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl font-semibold transition-all
+            bg-[#3b82f6] text-white hover:bg-[#2563eb] shadow-lg shadow-[#3b82f6]/20"
+          style={{ fontSize: '14px' }}
         >
           <Plus size={16} strokeWidth={2.5} />
           <span className="hidden sm:inline">Add Course</span>
@@ -63,7 +67,7 @@ export default function TopBar({ onQuickAdd }) {
         <button
           onClick={() => dispatch({ type: 'TOGGLE_DARK_MODE' })}
           className={`p-2.5 rounded-xl transition-colors
-            ${darkMode ? 'hover:bg-[#27272a] text-[#71717a] hover:text-[#a1a1aa]' : 'hover:bg-[#f4f4f5] text-[#71717a] hover:text-[#3f3f46]'}
+            ${darkMode ? 'hover:bg-[#1b2130] text-[#64748b] hover:text-[#94a3b8]' : 'hover:bg-[#f1f5f9] text-[#475569] hover:text-[#0f172a]'}
           `}
         >
           {darkMode ? <Sun size={18} /> : <Moon size={18} />}

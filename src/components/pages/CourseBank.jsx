@@ -75,10 +75,10 @@ export default function CourseBank({ onEditCourse }) {
     return result;
   }, [courses, search, statusFilter, categoryFilter, sortBy, sortDir]);
 
-  const cardCls = `rounded-2xl border ${darkMode ? 'bg-[#18181b] border-[#27272a]' : 'bg-white border-[#e4e4e7]'}`;
-  const borderCls = darkMode ? 'border-[#27272a]' : 'border-[#e4e4e7]';
-  const mutedText = darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]';
-  const inputCls = `px-4 py-2.5 rounded-xl border text-sm ${borderCls} ${darkMode ? 'bg-[#09090b] text-[#e4e4e7]' : 'bg-[#fafaf9] text-[#1c1917]'} focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/30`;
+  const cardCls = `rounded-2xl border ${darkMode ? 'bg-[#151922] border-[#1e2736]' : 'bg-white border-[#e2e8f0]'}`;
+  const borderCls = darkMode ? 'border-[#1e2736]' : 'border-[#e2e8f0]';
+  const mutedText = darkMode ? 'text-[#64748b]' : 'text-[#94a3b8]';
+  const inputCls = `px-4 py-2.5 rounded-xl border text-sm ${borderCls} ${darkMode ? 'bg-[#0f1115] text-[#f1f5f9]' : 'bg-[#f8fafc] text-[#0f172a]'} focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/30`;
 
   function toggleSort(col) {
     if (sortBy === col) setSortDir(d => d === 'asc' ? 'desc' : 'asc');
@@ -86,7 +86,7 @@ export default function CourseBank({ onEditCourse }) {
   }
 
   const SortIcon = ({ col }) => {
-    if (sortBy !== col) return <ArrowUpDown size={12} className={mutedText} />;
+    if (sortBy !== col) return <ArrowUpDown size={12} className="text-[#475569]" />;
     return sortDir === 'asc' ? <ChevronUp size={12} /> : <ChevronDown size={12} />;
   };
 
@@ -112,13 +112,13 @@ export default function CourseBank({ onEditCourse }) {
               onClick={() => setStatusFilter(isActive ? 'all' : s.value)}
               className={`flex items-center gap-2.5 px-4 py-2 rounded-xl text-sm font-medium transition-all border ${
                 isActive
-                  ? 'border-transparent'
-                  : borderCls
-              } ${darkMode ? 'hover:bg-[#27272a]' : 'hover:bg-[#f4f4f5]'}`}
+                  ? ''
+                  : `${borderCls} ${darkMode ? 'hover:bg-[#1b2130]' : 'hover:bg-[#f1f5f9]'}`
+              }`}
               style={isActive ? {
-                backgroundColor: `${conf.color}15`,
+                backgroundColor: `${conf.color}1a`,
                 color: conf.color,
-                borderColor: `${conf.color}40`,
+                borderColor: `${conf.color}33`,
               } : undefined}
             >
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: conf.color }} />
@@ -158,13 +158,13 @@ export default function CourseBank({ onEditCourse }) {
           <div className={`flex gap-1 p-1 rounded-xl border ${borderCls}`}>
             <button
               onClick={() => setViewMode('table')}
-              className={`p-2 rounded-lg transition-colors ${viewMode === 'table' ? (darkMode ? 'bg-[#27272a]' : 'bg-[#f4f4f5]') : ''}`}
+              className={`p-2 rounded-lg transition-colors ${viewMode === 'table' ? (darkMode ? 'bg-[#1b2130]' : 'bg-[#f1f5f9]') : ''}`}
             >
               <List size={16} />
             </button>
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? (darkMode ? 'bg-[#27272a]' : 'bg-[#f4f4f5]') : ''}`}
+              className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? (darkMode ? 'bg-[#1b2130]' : 'bg-[#f1f5f9]') : ''}`}
             >
               <Grid3X3 size={16} />
             </button>
@@ -172,11 +172,11 @@ export default function CourseBank({ onEditCourse }) {
         </div>
 
         {hasFilters && (
-          <div className="flex items-center gap-3 mt-4 pt-4 border-t" style={{ borderColor: darkMode ? '#27272a' : '#e4e4e7' }}>
+          <div className="flex items-center gap-3 mt-4 pt-4 border-t" style={{ borderColor: darkMode ? '#1e2736' : '#e2e8f0' }}>
             <span className={`text-sm ${mutedText}`}>Showing {filtered.length} of {courses.length}</span>
             <button
               onClick={() => { setSearch(''); setStatusFilter('all'); setCategoryFilter('all'); }}
-              className={`text-sm px-3 py-1 rounded-lg border ${borderCls} ${darkMode ? 'hover:bg-[#27272a]' : 'hover:bg-[#f4f4f5]'}`}
+              className={`text-sm px-3 py-1 rounded-lg border ${borderCls} ${darkMode ? 'hover:bg-[#1b2130]' : 'hover:bg-[#f1f5f9]'}`}
             >
               Clear all
             </button>
@@ -190,30 +190,30 @@ export default function CourseBank({ onEditCourse }) {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className={darkMode ? 'bg-[#0f0f11]' : 'bg-[#fafaf9]'}>
-                  <th className="text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wider">
-                    <button onClick={() => toggleSort('code')} className={`flex items-center gap-2 ${mutedText} hover:text-current transition-colors`}>
+                <tr className={darkMode ? 'bg-[#0f1115]' : 'bg-[#f8fafc]'}>
+                  <th className="text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider">
+                    <button onClick={() => toggleSort('code')} className={`flex items-center gap-2 text-[#475569] hover:text-current transition-colors`}>
                       Course <SortIcon col="code" />
                     </button>
                   </th>
-                  <th className={`text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wider ${mutedText}`}>Title</th>
-                  <th className="text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wider">
-                    <button onClick={() => toggleSort('units')} className={`flex items-center gap-2 ${mutedText} hover:text-current transition-colors`}>
+                  <th className={`text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider text-[#475569]`}>Title</th>
+                  <th className="text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider">
+                    <button onClick={() => toggleSort('units')} className={`flex items-center gap-2 text-[#475569] hover:text-current transition-colors`}>
                       Units <SortIcon col="units" />
                     </button>
                   </th>
-                  <th className={`text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wider ${mutedText}`}>Category</th>
-                  <th className="text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wider">
-                    <button onClick={() => toggleSort('status')} className={`flex items-center gap-2 ${mutedText} hover:text-current transition-colors`}>
+                  <th className={`text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider text-[#475569]`}>Category</th>
+                  <th className="text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider">
+                    <button onClick={() => toggleSort('status')} className={`flex items-center gap-2 text-[#475569] hover:text-current transition-colors`}>
                       Status <SortIcon col="status" />
                     </button>
                   </th>
-                  <th className="text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wider">
-                    <button onClick={() => toggleSort('semester')} className={`flex items-center gap-2 ${mutedText} hover:text-current transition-colors`}>
+                  <th className="text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider">
+                    <button onClick={() => toggleSort('semester')} className={`flex items-center gap-2 text-[#475569] hover:text-current transition-colors`}>
                       Semester <SortIcon col="semester" />
                     </button>
                   </th>
-                  <th className={`text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wider ${mutedText}`}>Grade</th>
+                  <th className={`text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider text-[#475569]`}>Grade</th>
                 </tr>
               </thead>
               <tbody>
@@ -223,7 +223,7 @@ export default function CourseBank({ onEditCourse }) {
                     onClick={() => onEditCourse(course)}
                     className={`cursor-pointer transition-colors
                       ${idx !== 0 ? `border-t ${borderCls}` : ''}
-                      ${darkMode ? 'hover:bg-[#27272a]/50' : 'hover:bg-[#f4f4f5]'}
+                      ${darkMode ? 'hover:bg-[#1b2130]/50' : 'hover:bg-[#f1f5f9]'}
                     `}
                   >
                     <td className="px-5 py-3.5">

@@ -18,8 +18,8 @@ export const CATEGORY_CONFIG = {
 };
 
 export const STATUS_CONFIG = {
-  completed: { label: 'Completed', color: '#34d399', icon: 'check-circle' },
-  'in-progress': { label: 'In Progress', color: '#60a5fa', icon: 'loader' },
+  completed: { label: 'Completed', color: '#22c55e', icon: 'check-circle' },
+  'in-progress': { label: 'In Progress', color: '#3b82f6', icon: 'loader' },
   planned: { label: 'Planned', color: '#a78bfa', icon: 'calendar' },
   wishlist: { label: 'Wishlist', color: '#64748b', icon: 'star' },
 };

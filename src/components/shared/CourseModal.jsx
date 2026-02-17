@@ -135,30 +135,30 @@ export default function CourseModal({ course, onClose }) {
     setForm(f => ({ ...f, daysTimes: f.daysTimes.filter((_, i) => i !== idx) }));
   }
 
-  const bgClass = darkMode ? 'bg-[#18181b]' : 'bg-white';
-  const borderClass = darkMode ? 'border-[#27272a]' : 'border-[#e4e4e7]';
-  const inputClass = `w-full px-4 py-2.5 rounded-xl border text-sm ${borderClass} ${darkMode ? 'bg-[#09090b] text-[#e4e4e7]' : 'bg-[#fafaf9] text-[#1c1917]'} focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/30`;
-  const labelClass = `text-sm font-medium ${darkMode ? 'text-[#a1a1aa]' : 'text-[#71717a]'} mb-1.5 block`;
+  const bgClass = darkMode ? 'bg-[#151922]' : 'bg-white';
+  const borderClass = darkMode ? 'border-[#1e2736]' : 'border-[#e2e8f0]';
+  const inputClass = `w-full px-4 py-2.5 rounded-xl border text-[14px] ${borderClass} ${darkMode ? 'bg-[#0f1115] text-[#f1f5f9]' : 'bg-[#f8fafc] text-[#0f172a]'} focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/30`;
+  const labelClass = `text-[13px] font-semibold ${darkMode ? 'text-[#94a3b8]' : 'text-[#64748b]'} mb-1.5 block`;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
       <div
         className={`relative w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl border ${bgClass} ${borderClass} shadow-2xl`}
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
         <div className={`sticky top-0 flex items-center justify-between px-6 py-4 border-b ${borderClass} ${bgClass} z-10`}>
-          <h2 className="text-lg font-bold">
+          <h2 className={`text-[20px] font-bold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>
             {isEditing ? 'Edit Course' : 'Add Course'}
           </h2>
           <div className="flex items-center gap-2">
             {isEditing && (
-              <button onClick={handleDelete} className="p-2 rounded-xl text-red-400 hover:bg-red-400/10 transition-colors">
+              <button onClick={handleDelete} className="p-2 rounded-xl text-[#ef4444] hover:bg-[#ef4444]/10 transition-colors">
                 <Trash2 size={18} />
               </button>
             )}
-            <button onClick={onClose} className={`p-2 rounded-xl transition-colors ${darkMode ? 'hover:bg-[#27272a]' : 'hover:bg-[#f4f4f5]'}`}>
+            <button onClick={onClose} className={`p-2 rounded-xl transition-colors ${darkMode ? 'hover:bg-[#1b2130]' : 'hover:bg-[#f1f5f9]'}`}>
               <X size={18} />
             </button>
           </div>
@@ -274,7 +274,7 @@ export default function CourseModal({ course, onClose }) {
                   className={`text-xs px-2.5 py-1.5 rounded-lg border transition-colors font-medium ${
                     form.category.includes(key)
                       ? ''
-                      : darkMode ? 'border-[#27272a] text-[#71717a]' : 'border-[#e4e4e7] text-[#71717a]'
+                      : darkMode ? 'border-[#1e2736] text-[#64748b]' : 'border-[#e2e8f0] text-[#64748b]'
                   }`}
                   style={form.category.includes(key) ? {
                     backgroundColor: `${config.color}15`,
@@ -302,7 +302,7 @@ export default function CourseModal({ course, onClose }) {
               <button
                 type="button"
                 onClick={addPrereq}
-                className={`px-3.5 rounded-xl border ${borderClass} ${darkMode ? 'hover:bg-[#27272a]' : 'hover:bg-[#f4f4f5]'} transition-colors`}
+                className={`px-3.5 rounded-xl border ${borderClass} ${darkMode ? 'hover:bg-[#1b2130]' : 'hover:bg-[#f1f5f9]'} transition-colors`}
               >
                 <Plus size={16} />
               </button>
@@ -313,7 +313,7 @@ export default function CourseModal({ course, onClose }) {
                   <span
                     key={p}
                     className={`text-xs font-code px-2.5 py-1 rounded-lg flex items-center gap-1.5 ${
-                      darkMode ? 'bg-[#27272a] text-[#a1a1aa]' : 'bg-[#f4f4f5] text-[#71717a]'
+                      darkMode ? 'bg-[#1b2130] text-[#94a3b8]' : 'bg-[#f1f5f9] text-[#64748b]'
                     }`}
                   >
                     {p}
@@ -330,7 +330,7 @@ export default function CourseModal({ course, onClose }) {
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className={labelClass}>Schedule</label>
-              <button type="button" onClick={addDayTime} className="text-sm font-medium text-[#60a5fa] hover:text-[#93c5fd] transition-colors">
+              <button type="button" onClick={addDayTime} className="text-sm font-medium text-[#3b82f6] hover:text-[#60a5fa] transition-colors">
                 + Add time block
               </button>
             </div>
@@ -349,14 +349,14 @@ export default function CourseModal({ course, onClose }) {
                   value={dt.startTime}
                   onChange={e => updateDayTime(idx, 'startTime', e.target.value)}
                 />
-                <span className={`text-sm ${darkMode ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>to</span>
+                <span className={`text-sm ${darkMode ? 'text-[#475569]' : 'text-[#94a3b8]'}`}>to</span>
                 <input
                   type="time"
                   className={`${inputClass} w-28`}
                   value={dt.endTime}
                   onChange={e => updateDayTime(idx, 'endTime', e.target.value)}
                 />
-                <button type="button" onClick={() => removeDayTime(idx)} className="p-1.5 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors">
+                <button type="button" onClick={() => removeDayTime(idx)} className="p-1.5 text-[#ef4444] hover:bg-[#ef4444]/10 rounded-lg transition-colors">
                   <Minus size={16} />
                 </button>
               </div>
@@ -389,12 +389,7 @@ export default function CourseModal({ course, onClose }) {
           {/* Submit */}
           <button
             type="submit"
-            className={`w-full py-3 rounded-xl text-sm font-bold transition-colors
-              ${darkMode
-                ? 'bg-[#60a5fa] text-[#09090b] hover:bg-[#93c5fd]'
-                : 'bg-[#3b82f6] text-white hover:bg-[#2563eb]'}
-              shadow-lg ${darkMode ? 'shadow-[#60a5fa]/20' : 'shadow-[#3b82f6]/20'}
-            `}
+            className="w-full py-3 rounded-xl text-sm font-bold transition-colors bg-[#3b82f6] text-white hover:bg-[#2563eb] shadow-lg shadow-[#3b82f6]/20"
           >
             {isEditing ? 'Save Changes' : 'Add Course'}
           </button>

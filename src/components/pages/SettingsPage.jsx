@@ -13,10 +13,10 @@ export default function SettingsPage() {
   const courses = Object.values(state.courses);
   const completedUnits = courses.filter(c => c.status === 'completed').reduce((s, c) => s + c.units, 0);
 
-  const cardCls = `rounded-2xl border ${darkMode ? 'bg-[#18181b] border-[#27272a]' : 'bg-white border-[#e4e4e7]'}`;
-  const borderCls = darkMode ? 'border-[#27272a]' : 'border-[#e4e4e7]';
-  const btnCls = `w-full flex items-center gap-4 px-5 py-4 rounded-xl border text-sm transition-all ${borderCls} ${darkMode ? 'hover:bg-[#27272a]/50' : 'hover:bg-[#f4f4f5]'}`;
-  const mutedText = darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]';
+  const cardCls = `rounded-2xl border ${darkMode ? 'bg-[#151922] border-[#1e2736]' : 'bg-white border-[#e2e8f0]'}`;
+  const borderCls = darkMode ? 'border-[#1e2736]' : 'border-[#e2e8f0]';
+  const btnCls = `w-full flex items-center gap-4 px-5 py-4 rounded-xl border text-sm transition-all ${borderCls} ${darkMode ? 'hover:bg-[#1b2130]/50' : 'hover:bg-[#f1f5f9]'}`;
+  const mutedText = darkMode ? 'text-[#64748b]' : 'text-[#94a3b8]';
 
   function handleExport() { exportData(state); }
 
@@ -49,46 +49,46 @@ export default function SettingsPage() {
       <div className={`${cardCls} p-8`}>
         <div className="flex items-start justify-between">
           <div className="flex items-start gap-4">
-            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${darkMode ? 'bg-[#60a5fa]/10' : 'bg-[#3b82f6]/10'}`}>
-              <User size={24} className="text-[#60a5fa]" />
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#3b82f6]/10">
+              <User size={24} className="text-[#3b82f6]" />
             </div>
             <div>
-              <h2 className="text-xl font-bold">Aadit Kannan</h2>
-              <p className={`text-sm mt-0.5 ${mutedText}`}>Mechanical Engineering BS / EECS Minor</p>
-              <p className={`text-sm ${mutedText}`}>UC Berkeley — Class of 2029</p>
+              <h2 className="text-[22px] font-bold leading-tight">Aadit Kannan</h2>
+              <p className={`text-[14px] mt-0.5 ${darkMode ? 'text-[#94a3b8]' : 'text-[#475569]'}`}>Mechanical Engineering BS / EECS Minor</p>
+              <p className={`text-[14px] ${darkMode ? 'text-[#94a3b8]' : 'text-[#475569]'}`}>UC Berkeley — Class of 2029</p>
             </div>
           </div>
           <div className="text-right">
-            <p className="text-3xl font-mono font-bold">{courses.length}</p>
-            <p className={`text-sm ${mutedText}`}>courses tracked</p>
+            <p className="text-[28px] font-mono font-bold leading-tight">{courses.length}</p>
+            <p className={`text-[13px] ${darkMode ? 'text-[#64748b]' : 'text-[#94a3b8]'}`}>courses tracked</p>
           </div>
         </div>
         <div className={`grid grid-cols-3 gap-6 mt-6 pt-6 border-t ${borderCls}`}>
           <div>
-            <p className="text-2xl font-mono font-bold">{Math.round(completedUnits)}</p>
-            <p className={`text-sm ${mutedText}`}>units completed</p>
+            <p className="text-[28px] font-mono font-bold leading-tight">{Math.round(completedUnits)}</p>
+            <p className={`text-[13px] ${darkMode ? 'text-[#64748b]' : 'text-[#94a3b8]'}`}>units completed</p>
           </div>
           <div>
-            <p className="text-2xl font-mono font-bold">{courses.filter(c => c.status === 'in-progress').length}</p>
-            <p className={`text-sm ${mutedText}`}>in progress</p>
+            <p className="text-[28px] font-mono font-bold leading-tight">{courses.filter(c => c.status === 'in-progress').length}</p>
+            <p className={`text-[13px] ${darkMode ? 'text-[#64748b]' : 'text-[#94a3b8]'}`}>in progress</p>
           </div>
           <div>
-            <p className="text-2xl font-mono font-bold">{Object.values(state.semesters).filter(s => s.name !== 'AP Credit').length}</p>
-            <p className={`text-sm ${mutedText}`}>semesters</p>
+            <p className="text-[28px] font-mono font-bold leading-tight">{Object.values(state.semesters).filter(s => s.name !== 'AP Credit').length}</p>
+            <p className={`text-[13px] ${darkMode ? 'text-[#64748b]' : 'text-[#94a3b8]'}`}>semesters</p>
           </div>
         </div>
       </div>
 
       {/* Appearance */}
       <div className={`${cardCls} p-6`}>
-        <h3 className="text-base font-bold mb-4 flex items-center gap-2">{darkMode ? <Moon size={16} /> : <Sun size={16} />} Appearance</h3>
+        <h3 className="text-[20px] font-semibold mb-4 flex items-center gap-2">{darkMode ? <Moon size={18} /> : <Sun size={18} />} Appearance</h3>
         <div className="flex gap-4">
           <button onClick={() => { if (darkMode) dispatch({ type: 'TOGGLE_DARK_MODE' }); }}
-            className={`flex-1 p-4 rounded-xl border text-sm font-semibold text-center transition-all ${!darkMode ? 'border-[#3b82f6] bg-[#3b82f6]/10 text-[#3b82f6]' : `${borderCls} ${darkMode ? 'hover:bg-[#27272a]' : ''}`}`}>
+            className={`flex-1 p-4 rounded-xl border text-sm font-semibold text-center transition-all ${!darkMode ? 'border-[#3b82f6] bg-[#3b82f6]/10 text-[#3b82f6]' : `border-[#1e2736] hover:bg-[#1b2130]`}`}>
             <Sun size={20} className="mx-auto mb-2" /> Light
           </button>
           <button onClick={() => { if (!darkMode) dispatch({ type: 'TOGGLE_DARK_MODE' }); }}
-            className={`flex-1 p-4 rounded-xl border text-sm font-semibold text-center transition-all ${darkMode ? 'border-[#60a5fa] bg-[#60a5fa]/10 text-[#60a5fa]' : `${borderCls} hover:bg-[#f4f4f5]`}`}>
+            className={`flex-1 p-4 rounded-xl border text-sm font-semibold text-center transition-all ${darkMode ? 'border-[#60a5fa] bg-[#60a5fa]/10 text-[#60a5fa]' : `border-[#e2e8f0] hover:bg-[#f1f5f9]`}`}>
             <Moon size={20} className="mx-auto mb-2" /> Dark
           </button>
         </div>
@@ -96,38 +96,38 @@ export default function SettingsPage() {
 
       {/* Data */}
       <div className={`${cardCls} p-6`}>
-        <h3 className="text-base font-bold mb-4 flex items-center gap-2"><Database size={16} /> Data Management</h3>
+        <h3 className="text-[20px] font-semibold mb-4 flex items-center gap-2"><Database size={18} /> Data Management</h3>
         <div className="space-y-3">
           <button onClick={handleExport} className={btnCls}>
-            <Download size={18} className="text-[#60a5fa]" />
+            <Download size={18} className="text-[#3b82f6]" />
             <div className="text-left">
-              <p className="font-semibold">Export Backup</p>
-              <p className={`text-sm ${mutedText}`}>Download your data as JSON</p>
+              <p className="font-semibold text-[15px]">Export Backup</p>
+              <p className={`text-[13px] ${mutedText}`}>Download your data as JSON</p>
             </div>
           </button>
           <label className={`${btnCls} cursor-pointer`}>
-            <Upload size={18} className="text-[#34d399]" />
+            <Upload size={18} className="text-[#22c55e]" />
             <div className="text-left">
-              <p className="font-semibold">Import Backup</p>
-              <p className={`text-sm ${mutedText}`}>Restore from a JSON backup file</p>
+              <p className="font-semibold text-[15px]">Import Backup</p>
+              <p className={`text-[13px] ${mutedText}`}>Restore from a JSON backup file</p>
             </div>
             <input type="file" accept=".json" onChange={handleImport} className="hidden" />
           </label>
-          {importError && <p className="text-sm text-red-400 px-2">{importError}</p>}
-          {importSuccess && <p className="text-sm text-[#34d399] px-2">Imported successfully!</p>}
+          {importError && <p className="text-sm text-[#ef4444] px-2">{importError}</p>}
+          {importSuccess && <p className="text-sm text-[#22c55e] px-2">Imported successfully!</p>}
         </div>
       </div>
 
       {/* Danger */}
       <div className={`rounded-2xl border border-red-500/20 p-6 ${darkMode ? 'bg-red-500/5' : 'bg-red-50'}`}>
-        <h3 className="text-base font-bold mb-4 flex items-center gap-2 text-red-400"><Shield size={16} /> Danger Zone</h3>
+        <h3 className="text-[20px] font-semibold mb-4 flex items-center gap-2 text-red-400"><Shield size={18} /> Danger Zone</h3>
         {!showResetConfirm ? (
           <button onClick={() => setShowResetConfirm(true)}
             className="flex items-center gap-4 px-5 py-4 rounded-xl border border-red-500/30 text-sm text-red-400 hover:bg-red-500/10 transition-all w-full">
             <Trash2 size={18} />
             <div className="text-left">
-              <p className="font-semibold">Reset All Data</p>
-              <p className="text-sm opacity-60">Delete everything and start fresh</p>
+              <p className="font-semibold text-[15px]">Reset All Data</p>
+              <p className="text-[13px] opacity-60">Delete everything and start fresh</p>
             </div>
           </button>
         ) : (
@@ -137,14 +137,14 @@ export default function SettingsPage() {
               <span>This will permanently delete all your course data. This action cannot be undone.</span>
             </div>
             <div className="flex gap-3">
-              <button onClick={handleReset} className="flex-1 py-3 rounded-xl bg-red-500 text-white text-sm font-semibold hover:bg-red-600">Yes, delete everything</button>
-              <button onClick={() => setShowResetConfirm(false)} className={`flex-1 py-3 rounded-xl text-sm font-medium border ${borderCls} ${darkMode ? 'hover:bg-[#27272a]' : 'hover:bg-[#f4f4f5]'}`}>Cancel</button>
+              <button onClick={handleReset} className="flex-1 py-3 rounded-xl bg-red-500 text-white text-sm font-semibold hover:bg-red-600 transition-colors">Yes, delete everything</button>
+              <button onClick={() => setShowResetConfirm(false)} className={`flex-1 py-3 rounded-xl text-sm font-medium border ${borderCls} ${darkMode ? 'hover:bg-[#1b2130]' : 'hover:bg-[#f1f5f9]'} transition-colors`}>Cancel</button>
             </div>
           </div>
         )}
       </div>
 
-      <div className={`text-center py-6 text-sm ${mutedText}`}>
+      <div className={`text-center py-6 text-[13px] ${darkMode ? 'text-[#475569]' : 'text-[#94a3b8]'}`}>
         <p>BearTracks v1.0 — Data stored locally in your browser</p>
       </div>
     </div>

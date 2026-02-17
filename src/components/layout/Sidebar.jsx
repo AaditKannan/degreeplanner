@@ -21,7 +21,7 @@ export default function Sidebar() {
       {/* Mobile hamburger */}
       <button
         className={`fixed top-4 left-4 z-50 p-2.5 rounded-xl lg:hidden transition-colors
-          ${darkMode ? 'bg-[#18181b] text-[#e4e4e7] hover:bg-[#27272a]' : 'bg-white text-[#1c1917] hover:bg-[#f4f4f5] shadow-sm'}
+          ${darkMode ? 'bg-[#151922] text-[#f1f5f9] hover:bg-[#1b2130]' : 'bg-white text-[#0f172a] hover:bg-[#f1f5f9] shadow-sm'}
         `}
         onClick={() => setMobileOpen(!mobileOpen)}
       >
@@ -35,25 +35,30 @@ export default function Sidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 h-full z-40 w-64 flex flex-col transition-transform duration-300
-          ${darkMode ? 'bg-[#09090b] border-r border-[#27272a]' : 'bg-white border-r border-[#e4e4e7]'}
+        className={`fixed left-0 top-0 h-full z-40 w-[260px] flex flex-col transition-transform duration-300
+          ${darkMode ? 'bg-[#0f1115] border-r border-[#1e2736]' : 'bg-white border-r border-[#e2e8f0]'}
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
         {/* Logo area */}
-        <div className={`flex items-center gap-3 px-6 h-16 border-b ${darkMode ? 'border-[#27272a]' : 'border-[#e4e4e7]'}`}>
-          <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${darkMode ? 'bg-[#60a5fa]/10' : 'bg-[#3b82f6]/10'}`}>
-            <GraduationCap size={20} className="text-[#60a5fa]" />
+        <div className={`flex items-center gap-3 px-6 h-16 border-b ${darkMode ? 'border-[#1e2736]' : 'border-[#e2e8f0]'}`}>
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${darkMode ? 'bg-[#3b82f6]/10' : 'bg-[#3b82f6]/10'}`}>
+            <GraduationCap size={22} className="text-[#3b82f6]" />
           </div>
           <div>
-            <span className="font-bold text-base tracking-tight">BearTracks</span>
-            <span className={`block text-xs leading-tight ${darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>Degree Planner</span>
+            <span className="font-bold leading-tight" style={{ fontSize: '17px' }}>BearTracks</span>
+            <span className={`block leading-tight ${darkMode ? 'text-[#64748b]' : 'text-[#475569]'}`} style={{ fontSize: '12px' }}>
+              Degree Planner
+            </span>
           </div>
         </div>
 
         {/* Nav items */}
         <nav className="flex-1 py-4 px-3 space-y-1">
-          <p className={`text-[11px] font-semibold uppercase tracking-widest px-3 mb-3 ${darkMode ? 'text-[#3f3f46]' : 'text-[#a1a1aa]'}`}>
+          <p
+            className={`font-semibold uppercase px-3 mb-3 ${darkMode ? 'text-[#475569]' : 'text-[#94a3b8]'}`}
+            style={{ fontSize: '11px', letterSpacing: '0.1em' }}
+          >
             Navigation
           </p>
           {NAV_ITEMS.map(item => {
@@ -66,16 +71,17 @@ export default function Sidebar() {
                   dispatch({ type: 'SET_PAGE', payload: item.id });
                   setMobileOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all duration-150
                   ${isActive
                     ? darkMode
-                      ? 'bg-[#27272a] text-white shadow-sm'
-                      : 'bg-[#f4f4f5] text-[#09090b] shadow-sm'
+                      ? 'bg-[#1b2130] text-[#f1f5f9] border-l-[3px] border-[#3b82f6]'
+                      : 'bg-[#eff6ff] text-[#0f172a] border-l-[3px] border-[#3b82f6]'
                     : darkMode
-                      ? 'text-[#71717a] hover:text-[#a1a1aa] hover:bg-[#18181b]'
-                      : 'text-[#71717a] hover:text-[#3f3f46] hover:bg-[#f4f4f5]'
+                      ? 'text-[#64748b] hover:text-[#94a3b8] hover:bg-[#151922]'
+                      : 'text-[#475569] hover:text-[#0f172a] hover:bg-[#f1f5f9]'
                   }
                 `}
+                style={{ fontSize: '14px' }}
               >
                 <Icon size={18} strokeWidth={isActive ? 2 : 1.5} />
                 <span>{item.label}</span>
@@ -85,7 +91,7 @@ export default function Sidebar() {
         </nav>
 
         {/* Bottom section */}
-        <div className={`px-5 py-5 border-t ${darkMode ? 'border-[#27272a]' : 'border-[#e4e4e7]'} space-y-4`}>
+        <div className={`px-5 py-5 border-t ${darkMode ? 'border-[#1e2736]' : 'border-[#e2e8f0]'} space-y-4`}>
           <GpaDisplay />
           <UnitCounter />
         </div>
@@ -114,8 +120,12 @@ function GpaDisplay() {
 
   return (
     <div className="flex items-center justify-between">
-      <span className={`text-xs font-medium ${darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>Cumulative GPA</span>
-      <span className="text-sm font-mono font-bold">{gpa}</span>
+      <span className={`font-medium ${darkMode ? 'text-[#64748b]' : 'text-[#475569]'}`} style={{ fontSize: '12px' }}>
+        Cumulative GPA
+      </span>
+      <span className={`font-mono font-bold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`} style={{ fontSize: '14px' }}>
+        {gpa}
+      </span>
     </div>
   );
 }
@@ -133,10 +143,14 @@ function UnitCounter() {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className={`text-xs font-medium ${darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>Units Progress</span>
-        <span className="text-xs font-mono font-semibold">{Math.round(completed + inProgress)} / {total}</span>
+        <span className={`font-medium ${darkMode ? 'text-[#64748b]' : 'text-[#475569]'}`} style={{ fontSize: '12px' }}>
+          Units Progress
+        </span>
+        <span className={`font-mono font-semibold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`} style={{ fontSize: '12px' }}>
+          {Math.round(completed + inProgress)} / {total}
+        </span>
       </div>
-      <div className={`h-2 rounded-full overflow-hidden ${darkMode ? 'bg-[#27272a]' : 'bg-[#e4e4e7]'}`}>
+      <div className={`h-2 rounded-full overflow-hidden ${darkMode ? 'bg-[#1b2130]' : 'bg-[#e2e8f0]'}`}>
         <div
           className="h-full rounded-full transition-all duration-700 ease-out"
           style={{ width: `${pct}%`, background: 'linear-gradient(90deg, #3b82f6, #60a5fa)' }}

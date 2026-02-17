@@ -8,8 +8,10 @@ export default function CourseCard({ course, onClick, compact = false, draggable
   const { darkMode } = state.settings;
   const borderColor = getCategoryColor(course.category);
 
-  const cardBg = darkMode ? 'bg-[#18181b] hover:bg-[#27272a]/70' : 'bg-white hover:bg-[#f4f4f5]';
-  const borderClass = darkMode ? 'border-[#27272a]' : 'border-[#e4e4e7]';
+  const cardBg = darkMode
+    ? 'bg-[#151922] hover:bg-[#1b2130]'
+    : 'bg-white hover:bg-[#f8fafc]';
+  const borderClass = darkMode ? 'border-[#1e2736]' : 'border-[#e2e8f0]';
 
   if (compact) {
     return (
@@ -22,9 +24,9 @@ export default function CourseCard({ course, onClick, compact = false, draggable
         className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors ${cardBg} ${borderClass}`}
         style={{ borderLeftWidth: '3px', borderLeftColor: borderColor }}
       >
-        <span className="font-code text-sm font-semibold">{course.code}</span>
-        <span className={`text-sm truncate flex-1 ${darkMode ? 'text-[#a1a1aa]' : 'text-[#71717a]'}`}>{course.title}</span>
-        <span className={`text-xs font-mono font-medium ${darkMode ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>{course.units}u</span>
+        <span className="font-mono text-[15px] font-bold">{course.code}</span>
+        <span className={`text-[14px] truncate flex-1 ${darkMode ? 'text-[#94a3b8]' : 'text-[#64748b]'}`}>{course.title}</span>
+        <span className={`text-[13px] font-mono font-medium ${darkMode ? 'text-[#475569]' : 'text-[#94a3b8]'}`}>{course.units}u</span>
       </div>
     );
   }
@@ -41,8 +43,8 @@ export default function CourseCard({ course, onClick, compact = false, draggable
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div>
-          <span className="font-code text-base font-bold">{course.code}</span>
-          <p className={`text-sm mt-1 ${darkMode ? 'text-[#a1a1aa]' : 'text-[#71717a]'}`}>
+          <span className="font-mono text-[15px] font-bold">{course.code}</span>
+          <p className={`text-[14px] mt-1 ${darkMode ? 'text-[#94a3b8]' : 'text-[#64748b]'}`}>
             {course.title}
           </p>
         </div>
@@ -53,9 +55,9 @@ export default function CourseCard({ course, onClick, compact = false, draggable
         {course.category.map(cat => (
           <CategoryBadge key={cat} category={cat} />
         ))}
-        <span className={`text-xs font-mono font-medium ml-auto ${darkMode ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>{course.units} units</span>
+        <span className={`text-[13px] font-mono font-medium ml-auto ${darkMode ? 'text-[#475569]' : 'text-[#94a3b8]'}`}>{course.units} units</span>
         {course.grade && (
-          <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-[#34d399]/10 text-[#34d399]">{course.grade}</span>
+          <span className="text-[13px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#22c55e]/10 text-[#22c55e]">{course.grade}</span>
         )}
       </div>
     </div>

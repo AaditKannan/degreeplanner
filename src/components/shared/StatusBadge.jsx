@@ -6,13 +6,14 @@ export default function StatusBadge({ status }) {
 
   return (
     <span
-      className="text-xs px-2 py-0.5 rounded-md font-medium"
+      className="text-[11px] leading-none px-2.5 py-1 rounded-full font-semibold inline-flex items-center gap-1.5"
       style={{
-        backgroundColor: `${config.color}15`,
+        backgroundColor: `${config.color}12`,
         color: config.color,
-        border: `1px solid ${config.color}25`,
+        border: `1px solid ${config.color}20`,
       }}
     >
+      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: config.color }} />
       {config.label}
     </span>
   );

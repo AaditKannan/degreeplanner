@@ -27,14 +27,14 @@ export default function App() {
   }
 
   return (
-    <div className={`min-h-screen ${darkMode ? 'bg-[#09090b] text-[#e4e4e7]' : 'bg-[#fafaf9] text-[#1c1917]'}`}>
+    <div className={`min-h-screen ${darkMode ? 'bg-[#0f1115] text-[#f1f5f9]' : 'bg-[#f8fafc] text-[#0f172a]'}`}>
       <Sidebar />
 
-      <div className="lg:ml-64 flex flex-col min-h-screen">
+      <div className="lg:ml-[260px] flex flex-col min-h-screen">
         <TopBar onQuickAdd={() => openModal()} />
 
-        <main className="flex-1 px-4 py-6 sm:px-6 md:px-8 lg:px-10 overflow-x-hidden">
-          <div className="max-w-7xl mx-auto">
+        <main className="flex-1 px-6 py-8 sm:px-8 lg:px-10 overflow-x-hidden">
+          <div className="max-w-[1200px] mx-auto">
             {activePage === 'dashboard' && <Dashboard onEditCourse={openModal} />}
             {activePage === 'requirements' && <Requirements onEditCourse={openModal} />}
             {activePage === 'schedule' && <Schedule onEditCourse={openModal} />}
