@@ -20,40 +20,40 @@ export default function Sidebar() {
     <>
       {/* Mobile hamburger */}
       <button
-        className={`fixed top-3.5 left-4 z-50 p-2 rounded-lg md:hidden transition-colors
-          ${darkMode ? 'bg-[#141414] text-[#e2e8f0] hover:bg-[#1e1e1e]' : 'bg-[#ede9e3] text-[#1a202c] hover:bg-[#e5e1db]'}
+        className={`fixed top-4 left-4 z-50 p-2.5 rounded-xl lg:hidden transition-colors
+          ${darkMode ? 'bg-[#18181b] text-[#e4e4e7] hover:bg-[#27272a]' : 'bg-white text-[#1c1917] hover:bg-[#f4f4f5] shadow-sm'}
         `}
         onClick={() => setMobileOpen(!mobileOpen)}
       >
-        {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+        {mobileOpen ? <X size={22} /> : <Menu size={22} />}
       </button>
 
       {/* Overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden" onClick={() => setMobileOpen(false)} />
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden" onClick={() => setMobileOpen(false)} />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 h-full z-40 w-60 flex flex-col transition-transform duration-300
-          ${darkMode ? 'bg-[#0c0c0c] border-r border-[#1a1a1a]' : 'bg-[#eae6e0] border-r border-[#d6d3cd]'}
-          ${mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+        className={`fixed left-0 top-0 h-full z-40 w-64 flex flex-col transition-transform duration-300
+          ${darkMode ? 'bg-[#09090b] border-r border-[#27272a]' : 'bg-white border-r border-[#e4e4e7]'}
+          ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
         {/* Logo area */}
-        <div className={`flex items-center gap-2.5 px-5 h-14 border-b ${darkMode ? 'border-[#1a1a1a]' : 'border-[#d6d3cd]'}`}>
-          <div className={`w-7 h-7 rounded-lg flex items-center justify-center ${darkMode ? 'bg-[#60a5fa]/10' : 'bg-[#3b82f6]/10'}`}>
-            <GraduationCap size={16} className="text-[#60a5fa]" />
+        <div className={`flex items-center gap-3 px-6 h-16 border-b ${darkMode ? 'border-[#27272a]' : 'border-[#e4e4e7]'}`}>
+          <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${darkMode ? 'bg-[#60a5fa]/10' : 'bg-[#3b82f6]/10'}`}>
+            <GraduationCap size={20} className="text-[#60a5fa]" />
           </div>
           <div>
-            <span className="font-semibold text-sm tracking-tight">BearTracks</span>
-            <span className={`block text-[10px] leading-none ${darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]'}`}>Degree Planner</span>
+            <span className="font-bold text-base tracking-tight">BearTracks</span>
+            <span className={`block text-xs leading-tight ${darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>Degree Planner</span>
           </div>
         </div>
 
         {/* Nav items */}
-        <nav className="flex-1 py-4 px-3 space-y-0.5">
-          <p className={`text-[10px] font-medium uppercase tracking-wider px-3 mb-2 ${darkMode ? 'text-[#3a3a3a]' : 'text-[#b0aba3]'}`}>
+        <nav className="flex-1 py-4 px-3 space-y-1">
+          <p className={`text-[11px] font-semibold uppercase tracking-widest px-3 mb-3 ${darkMode ? 'text-[#3f3f46]' : 'text-[#a1a1aa]'}`}>
             Navigation
           </p>
           {NAV_ITEMS.map(item => {
@@ -66,18 +66,18 @@ export default function Sidebar() {
                   dispatch({ type: 'SET_PAGE', payload: item.id });
                   setMobileOpen(false);
                 }}
-                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-150
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150
                   ${isActive
                     ? darkMode
-                      ? 'bg-[#1a1a1a] text-white shadow-sm shadow-black/20'
-                      : 'bg-[#e0dbd4] text-[#1a202c] shadow-sm shadow-black/5'
+                      ? 'bg-[#27272a] text-white shadow-sm'
+                      : 'bg-[#f4f4f5] text-[#09090b] shadow-sm'
                     : darkMode
-                      ? 'text-[#6b7280] hover:text-[#9ca3af] hover:bg-[#141414]'
-                      : 'text-[#78716c] hover:text-[#44403c] hover:bg-[#e5e1db]'
+                      ? 'text-[#71717a] hover:text-[#a1a1aa] hover:bg-[#18181b]'
+                      : 'text-[#71717a] hover:text-[#3f3f46] hover:bg-[#f4f4f5]'
                   }
                 `}
               >
-                <Icon size={17} strokeWidth={isActive ? 2 : 1.5} />
+                <Icon size={18} strokeWidth={isActive ? 2 : 1.5} />
                 <span>{item.label}</span>
               </button>
             );
@@ -85,10 +85,8 @@ export default function Sidebar() {
         </nav>
 
         {/* Bottom section */}
-        <div className={`px-4 py-4 border-t ${darkMode ? 'border-[#1a1a1a]' : 'border-[#d6d3cd]'} space-y-3`}>
-          {/* GPA */}
+        <div className={`px-5 py-5 border-t ${darkMode ? 'border-[#27272a]' : 'border-[#e4e4e7]'} space-y-4`}>
           <GpaDisplay />
-          {/* Unit counter */}
           <UnitCounter />
         </div>
       </aside>
@@ -116,8 +114,8 @@ function GpaDisplay() {
 
   return (
     <div className="flex items-center justify-between">
-      <span className={`text-[11px] ${darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]'}`}>Cumulative GPA</span>
-      <span className="text-sm font-mono font-semibold">{gpa}</span>
+      <span className={`text-xs font-medium ${darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>Cumulative GPA</span>
+      <span className="text-sm font-mono font-bold">{gpa}</span>
     </div>
   );
 }
@@ -133,12 +131,12 @@ function UnitCounter() {
   const pct = Math.min(100, Math.round(((completed + inProgress) / total) * 100));
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className={`text-[11px] ${darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]'}`}>Units Progress</span>
-        <span className="text-[11px] font-mono font-medium">{Math.round(completed + inProgress)} / {total}</span>
+        <span className={`text-xs font-medium ${darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>Units Progress</span>
+        <span className="text-xs font-mono font-semibold">{Math.round(completed + inProgress)} / {total}</span>
       </div>
-      <div className={`h-1.5 rounded-full overflow-hidden ${darkMode ? 'bg-[#1a1a1a]' : 'bg-[#d6d3cd]'}`}>
+      <div className={`h-2 rounded-full overflow-hidden ${darkMode ? 'bg-[#27272a]' : 'bg-[#e4e4e7]'}`}>
         <div
           className="h-full rounded-full transition-all duration-700 ease-out"
           style={{ width: `${pct}%`, background: 'linear-gradient(90deg, #3b82f6, #60a5fa)' }}

@@ -6,11 +6,11 @@ export default function StatusBadge({ status }) {
 
   return (
     <span
-      className="text-[10px] px-1.5 py-0.5 rounded font-medium"
+      className="text-xs px-2 py-0.5 rounded-md font-medium"
       style={{
         backgroundColor: `${config.color}15`,
         color: config.color,
-        border: `1px solid ${config.color}30`,
+        border: `1px solid ${config.color}25`,
       }}
     >
       {config.label}

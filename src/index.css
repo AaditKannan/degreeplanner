@@ -24,27 +24,32 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 16px;
+}
+
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  line-height: 1.6;
 }
 
 /* Dark mode (default) */
 .dark body {
-  background-color: #0a0a0a;
-  color: #e2e8f0;
+  background-color: #09090b;
+  color: #e4e4e7;
 }
 
 .light body {
-  background-color: #f5f2ee;
-  color: #1a202c;
+  background-color: #fafaf9;
+  color: #1c1917;
 }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -52,15 +57,49 @@ body {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 3px;
+  background: #27272a;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
 }
 
 .light ::-webkit-scrollbar-thumb {
-  background: #c4c0ba;
-  border-radius: 3px;
+  background: #d4d4d8;
+  border-radius: 4px;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
 }
 
 .font-code {
   font-family: var(--font-mono);
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition-property: background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* Override for elements that need instant transitions */
+button, a, input, select, textarea {
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+}
+
+/* Focus ring utility */
+.focus-ring:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Glass morphism card effect */
+.glass-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }

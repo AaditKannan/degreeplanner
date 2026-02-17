@@ -18,7 +18,6 @@ export default function Planner({ onEditCourse }) {
       return parse(a.name) - parse(b.name);
     });
 
-  // Group semesters by academic year
   const yearGroups = useMemo(() => {
     const groups = {};
     semesters.forEach(sem => {
@@ -33,9 +32,9 @@ export default function Planner({ onEditCourse }) {
     c => !c.semester || c.status === 'wishlist'
   );
 
-  const cardCls = `rounded-xl border ${darkMode ? 'bg-[#111111] border-[#1e1e1e]' : 'bg-[#ede9e3] border-[#d6d3cd]'}`;
-  const borderCls = darkMode ? 'border-[#1e1e1e]' : 'border-[#d6d3cd]';
-  const mutedText = darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]';
+  const cardCls = `rounded-2xl border ${darkMode ? 'bg-[#18181b] border-[#27272a]' : 'bg-white border-[#e4e4e7]'}`;
+  const borderCls = darkMode ? 'border-[#27272a]' : 'border-[#e4e4e7]';
+  const mutedText = darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]';
 
   function handleDrop(e, semesterName) {
     e.preventDefault();
@@ -78,21 +77,21 @@ export default function Planner({ onEditCourse }) {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Unassigned courses */}
       {unassigned.length > 0 && (
         <div
-          className={`${cardCls} p-4 transition-all`}
+          className={`${cardCls} p-5 transition-all`}
           onDrop={handleUnassignDrop}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
         >
-          <div className="flex items-center gap-2 mb-3">
-            <Inbox size={14} className={mutedText} />
-            <h3 className="text-xs font-semibold">Unassigned Courses</h3>
-            <span className={`text-[11px] font-mono ${mutedText}`}>{unassigned.length}</span>
+          <div className="flex items-center gap-3 mb-4">
+            <Inbox size={16} className={mutedText} />
+            <h3 className="text-sm font-bold">Unassigned Courses</h3>
+            <span className={`text-sm font-mono px-2 py-0.5 rounded-lg ${darkMode ? 'bg-[#27272a] text-[#a1a1aa]' : 'bg-[#f4f4f5] text-[#71717a]'}`}>{unassigned.length}</span>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             {unassigned.map(course => (
               <DraggableCourseChip
                 key={course.id}
@@ -109,11 +108,11 @@ export default function Planner({ onEditCourse }) {
       {/* Year groups */}
       {yearGroups.map(([year, yearSemesters]) => (
         <div key={year}>
-          <div className="flex items-center gap-2 mb-3">
-            <span className={`text-xs font-semibold ${mutedText}`}>{year}–{parseInt(year) + 1}</span>
-            <div className={`flex-1 h-px ${darkMode ? 'bg-[#1a1a1a]' : 'bg-[#d6d3cd]'}`} />
+          <div className="flex items-center gap-3 mb-4">
+            <span className="text-sm font-bold">{year}–{parseInt(year) + 1}</span>
+            <div className={`flex-1 h-px ${darkMode ? 'bg-[#27272a]' : 'bg-[#e4e4e7]'}`} />
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {yearSemesters.map(sem => (
               <SemesterLane
                 key={sem.id}
@@ -163,24 +162,24 @@ function SemesterLane({ semester, state, darkMode, semesters, onEditCourse, onDr
 
   return (
     <div
-      className={`${cardCls} flex flex-col transition-all ${isCurrent ? 'ring-1 ring-[#60a5fa]/30' : ''}`}
+      className={`${cardCls} flex flex-col transition-all ${isCurrent ? 'ring-2 ring-[#60a5fa]/30' : ''}`}
       onDrop={e => onDrop(e, semester.name)}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
     >
-      <div className={`px-4 py-3 border-b ${borderCls} flex items-center justify-between`}>
-        <div className="flex items-center gap-2">
-          <h3 className="text-xs font-semibold">{semester.name}</h3>
+      <div className={`px-5 py-3.5 border-b ${borderCls} flex items-center justify-between`}>
+        <div className="flex items-center gap-2.5">
+          <h3 className="text-sm font-bold">{semester.name}</h3>
           {isCurrent && (
-            <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-[#60a5fa]/15 text-[#60a5fa] font-medium">current</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#60a5fa]/15 text-[#60a5fa] font-semibold">current</span>
           )}
         </div>
         <div className="flex items-center gap-2">
           {warnings.length > 0 && (
-            <AlertTriangle size={12} className="text-amber-400" />
+            <AlertTriangle size={14} className="text-amber-400" />
           )}
           <span
-            className="text-[11px] font-mono font-semibold"
+            className="text-sm font-mono font-bold"
             style={unitColor ? { color: unitColor } : undefined}
           >
             {totalUnits}u
@@ -188,7 +187,7 @@ function SemesterLane({ semester, state, darkMode, semesters, onEditCourse, onDr
         </div>
       </div>
 
-      <div className="p-2 space-y-1 min-h-[80px] flex-1">
+      <div className="p-2.5 space-y-1.5 min-h-[100px] flex-1">
         {courses.map(course => (
           <DraggableCourseItem
             key={course.id}
@@ -199,17 +198,17 @@ function SemesterLane({ semester, state, darkMode, semesters, onEditCourse, onDr
           />
         ))}
         {courses.length === 0 && (
-          <div className={`py-6 text-center text-[11px] ${darkMode ? 'text-[#252525]' : 'text-[#c4c0ba]'}`}>
+          <div className={`py-8 text-center text-sm ${darkMode ? 'text-[#3f3f46]' : 'text-[#d4d4d8]'}`}>
             Drop courses here
           </div>
         )}
       </div>
 
       {warnings.length > 0 && (
-        <div className={`px-3 py-2.5 border-t ${borderCls} space-y-1`}>
+        <div className={`px-4 py-3 border-t ${borderCls} space-y-1.5`}>
           {warnings.map((w, i) => (
-            <p key={i} className="text-[10px] text-amber-400/80 flex items-center gap-1.5 leading-relaxed">
-              <AlertTriangle size={9} className="shrink-0" /> {w}
+            <p key={i} className="text-xs text-amber-400/80 flex items-center gap-2 leading-relaxed">
+              <AlertTriangle size={11} className="shrink-0" /> {w}
             </p>
           ))}
         </div>
@@ -226,15 +225,15 @@ function DraggableCourseItem({ course, onClick, darkMode, mutedText }) {
       draggable
       onDragStart={e => e.dataTransfer.setData('courseId', course.id)}
       onClick={onClick}
-      className={`flex items-center gap-2 px-3 py-2 rounded-lg cursor-grab active:cursor-grabbing transition-colors border
-        ${darkMode ? 'bg-[#0c0c0c] border-[#1a1a1a] hover:bg-[#141414]' : 'bg-[#e8e4de] border-[#d6d3cd] hover:bg-[#e0dbd4]'}
+      className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl cursor-grab active:cursor-grabbing transition-colors border
+        ${darkMode ? 'bg-[#09090b] border-[#27272a] hover:bg-[#18181b]' : 'bg-[#fafaf9] border-[#e4e4e7] hover:bg-[#f4f4f5]'}
       `}
       style={{ borderLeftWidth: '3px', borderLeftColor: color }}
     >
-      <GripVertical size={11} className={`${mutedText} shrink-0`} />
-      <span className="font-mono text-[11px] font-semibold truncate">{course.code}</span>
-      <span className={`text-[10px] truncate flex-1 ${darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]'}`}>{course.title}</span>
-      <span className={`text-[10px] font-mono ${mutedText} shrink-0`}>{course.units}u</span>
+      <GripVertical size={12} className={`${mutedText} shrink-0`} />
+      <span className="font-mono text-sm font-bold truncate">{course.code}</span>
+      <span className={`text-xs truncate flex-1 ${darkMode ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>{course.title}</span>
+      <span className={`text-xs font-mono font-medium ${mutedText} shrink-0`}>{course.units}u</span>
     </div>
   );
 }
@@ -247,12 +246,12 @@ function DraggableCourseChip({ course, onClick, darkMode, mutedText }) {
       draggable
       onDragStart={e => e.dataTransfer.setData('courseId', course.id)}
       onClick={onClick}
-      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg cursor-grab active:cursor-grabbing transition-colors border text-[11px]
-        ${darkMode ? 'bg-[#0c0c0c] border-[#1a1a1a] hover:bg-[#141414]' : 'bg-[#e8e4de] border-[#d6d3cd] hover:bg-[#e0dbd4]'}
+      className={`flex items-center gap-2 px-3 py-2 rounded-xl cursor-grab active:cursor-grabbing transition-colors border text-sm
+        ${darkMode ? 'bg-[#09090b] border-[#27272a] hover:bg-[#18181b]' : 'bg-[#fafaf9] border-[#e4e4e7] hover:bg-[#f4f4f5]'}
       `}
     >
-      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
-      <span className="font-mono font-medium">{course.code}</span>
+      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
+      <span className="font-mono font-semibold">{course.code}</span>
       <span className={`${mutedText}`}>{course.units}u</span>
     </div>
   );

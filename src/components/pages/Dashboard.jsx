@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { AlertTriangle, CheckCircle, Clock, BookOpen, TrendingUp, Target, Zap } from 'lucide-react';
+import { AlertTriangle, CheckCircle, Clock, BookOpen, TrendingUp, Target, Zap, ArrowRight, Flame } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { CATEGORY_CONFIG } from '../../data/categoryColors';
 import CourseCard from '../shared/CourseCard';
 
 export default function Dashboard({ onEditCourse }) {
-  const { state } = useApp();
+  const { state, dispatch } = useApp();
   const { darkMode } = state.settings;
   const courses = Object.values(state.courses);
   const buckets = state.requirementBuckets;
@@ -79,70 +79,83 @@ export default function Dashboard({ onEditCourse }) {
   }, [courses, progressGroups]);
 
   const totalPct = Math.min(100, Math.round(((stats.completedUnits + stats.inProgressUnits) / 120) * 100));
-  const cardCls = `rounded-xl border ${darkMode ? 'bg-[#111111] border-[#1e1e1e]' : 'bg-[#ede9e3] border-[#d6d3cd]'}`;
-  const mutedText = darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]';
+  const cardCls = `rounded-2xl border ${darkMode ? 'bg-[#18181b] border-[#27272a]' : 'bg-white border-[#e4e4e7]'}`;
+  const mutedText = darkMode ? 'text-[#71717a]' : 'text-[#a1a1aa]';
+
+  // Calculate "streak" - consecutive semesters with courses
+  const semesterCount = Object.values(state.semesters).filter(s => s.name !== 'AP Credit' && s.courseIds.length > 0).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Hero stats row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard icon={CheckCircle} label="Completed" value={stats.completedUnits} sub="units" color="#34d399" darkMode={darkMode} />
         <StatCard icon={Clock} label="In Progress" value={stats.inProgressUnits} sub="units" color="#60a5fa" darkMode={darkMode} />
         <StatCard icon={Target} label="Planned" value={stats.plannedUnits} sub="units" color="#a78bfa" darkMode={darkMode} />
-        <StatCard icon={TrendingUp} label="Remaining" value={Math.max(0, 120 - stats.completedUnits - stats.inProgressUnits - stats.plannedUnits)} sub="to 120" color="#6b7280" darkMode={darkMode} />
+        <StatCard icon={TrendingUp} label="Remaining" value={Math.max(0, 120 - stats.completedUnits - stats.inProgressUnits - stats.plannedUnits)} sub="to 120" color="#71717a" darkMode={darkMode} />
       </div>
 
       {/* Overall progress bar — big and prominent */}
-      <div className={`${cardCls} p-6`}>
-        <div className="flex items-end justify-between mb-4">
+      <div className={`${cardCls} p-8`}>
+        <div className="flex items-end justify-between mb-5">
           <div>
-            <h2 className="text-lg font-semibold">Degree Progress</h2>
-            <p className={`text-xs mt-0.5 ${mutedText}`}>
+            <h2 className="text-xl font-bold">Degree Progress</h2>
+            <p className={`text-sm mt-1 ${mutedText}`}>
               {Math.round(stats.completedUnits + stats.inProgressUnits)} of 120 units completed or in progress
             </p>
           </div>
-          <span className="text-3xl font-mono font-bold">{totalPct}<span className="text-base font-normal">%</span></span>
+          <div className="text-right">
+            <span className="text-4xl font-mono font-black">{totalPct}</span>
+            <span className="text-lg font-normal ml-0.5">%</span>
+          </div>
         </div>
-        <div className={`h-3 rounded-full overflow-hidden ${darkMode ? 'bg-[#1a1a1a]' : 'bg-[#d6d3cd]'}`}>
+        <div className={`h-4 rounded-full overflow-hidden ${darkMode ? 'bg-[#27272a]' : 'bg-[#f4f4f5]'}`}>
           <div
             className="h-full rounded-full transition-all duration-1000 ease-out"
             style={{ width: `${totalPct}%`, background: 'linear-gradient(90deg, #3b82f6, #60a5fa, #34d399)' }}
           />
         </div>
-        {/* Mini segmented bar showing breakdown */}
-        <div className="flex gap-4 mt-3">
-          <span className="flex items-center gap-1.5 text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-[#34d399]" /> Completed ({Math.round(stats.completedUnits)}u)
+        <div className="flex flex-wrap gap-6 mt-4">
+          <span className="flex items-center gap-2 text-sm">
+            <span className="w-3 h-3 rounded-full bg-[#34d399]" /> Completed ({Math.round(stats.completedUnits)}u)
           </span>
-          <span className="flex items-center gap-1.5 text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-[#60a5fa]" /> In Progress ({Math.round(stats.inProgressUnits)}u)
+          <span className="flex items-center gap-2 text-sm">
+            <span className="w-3 h-3 rounded-full bg-[#60a5fa]" /> In Progress ({Math.round(stats.inProgressUnits)}u)
           </span>
-          <span className="flex items-center gap-1.5 text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-[#a78bfa]" /> Planned ({Math.round(stats.plannedUnits)}u)
+          <span className="flex items-center gap-2 text-sm">
+            <span className="w-3 h-3 rounded-full bg-[#a78bfa]" /> Planned ({Math.round(stats.plannedUnits)}u)
           </span>
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-5 gap-4">
+      <div className="grid lg:grid-cols-5 gap-6">
         {/* Requirement Progress — left 3 cols */}
-        <div className={`lg:col-span-3 ${cardCls} p-5`}>
-          <h2 className="text-sm font-semibold mb-4">Requirement Progress</h2>
-          <div className="space-y-2.5">
+        <div className={`lg:col-span-3 ${cardCls} p-6`}>
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="text-base font-bold">Requirement Progress</h2>
+            <button
+              onClick={() => dispatch({ type: 'SET_PAGE', payload: 'requirements' })}
+              className={`text-xs font-medium flex items-center gap-1 ${darkMode ? 'text-[#60a5fa] hover:text-[#93c5fd]' : 'text-[#3b82f6] hover:text-[#2563eb]'}`}
+            >
+              View all <ArrowRight size={12} />
+            </button>
+          </div>
+          <div className="space-y-4">
             {progressGroups.map(g => {
               const pct = g.total > 0 ? Math.min(100, Math.round((g.current / g.total) * 100)) : 0;
-              const complete = g.current >= g.total;
+              const complete = g.current >= g.total && g.total > 0;
               return (
-                <div key={g.label} className="group">
-                  <div className="flex items-center justify-between mb-1">
+                <div key={g.label}>
+                  <div className="flex items-center justify-between mb-1.5">
                     <div className="flex items-center gap-2">
-                      {complete && <CheckCircle size={12} className="text-[#34d399]" />}
-                      <span className={`text-xs ${complete ? 'text-[#34d399]' : ''}`}>{g.label}</span>
+                      {complete && <CheckCircle size={14} className="text-[#34d399]" />}
+                      <span className={`text-sm font-medium ${complete ? 'text-[#34d399]' : ''}`}>{g.label}</span>
                     </div>
-                    <span className={`text-[11px] font-mono ${complete ? 'text-[#34d399]' : mutedText}`}>
+                    <span className={`text-xs font-mono font-semibold ${complete ? 'text-[#34d399]' : mutedText}`}>
                       {g.current}/{g.total}{g.isUnits ? 'u' : ''}
                     </span>
                   </div>
-                  <div className={`h-1.5 rounded-full overflow-hidden ${darkMode ? 'bg-[#1a1a1a]' : 'bg-[#d6d3cd]'}`}>
+                  <div className={`h-2 rounded-full overflow-hidden ${darkMode ? 'bg-[#27272a]' : 'bg-[#f4f4f5]'}`}>
                     <div
                       className="h-full rounded-full transition-all duration-700"
                       style={{ width: `${pct}%`, backgroundColor: complete ? '#34d399' : g.color }}
@@ -155,25 +168,46 @@ export default function Dashboard({ onEditCourse }) {
         </div>
 
         {/* Right column — 2 cols */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className="lg:col-span-2 space-y-6">
+          {/* Quick Stats */}
+          <div className={`${cardCls} p-6`}>
+            <h2 className="text-base font-bold mb-4">Quick Stats</h2>
+            <div className="grid grid-cols-2 gap-4">
+              <div className={`p-3 rounded-xl ${darkMode ? 'bg-[#27272a]/50' : 'bg-[#f4f4f5]'}`}>
+                <div className="flex items-center gap-2 mb-1">
+                  <BookOpen size={14} className="text-[#60a5fa]" />
+                  <span className={`text-xs font-medium ${mutedText}`}>Courses</span>
+                </div>
+                <p className="text-2xl font-mono font-bold">{courses.length}</p>
+              </div>
+              <div className={`p-3 rounded-xl ${darkMode ? 'bg-[#27272a]/50' : 'bg-[#f4f4f5]'}`}>
+                <div className="flex items-center gap-2 mb-1">
+                  <Flame size={14} className="text-[#f59e0b]" />
+                  <span className={`text-xs font-medium ${mutedText}`}>Semesters</span>
+                </div>
+                <p className="text-2xl font-mono font-bold">{semesterCount}</p>
+              </div>
+            </div>
+          </div>
+
           {/* Current Semester */}
           {currentSemester && (
-            <div className={`${cardCls} p-5`}>
-              <div className="flex items-center justify-between mb-3">
+            <div className={`${cardCls} p-6`}>
+              <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <Zap size={14} className="text-[#60a5fa]" />
-                  <h2 className="text-sm font-semibold">{currentSemester.name}</h2>
+                  <Zap size={16} className="text-[#60a5fa]" />
+                  <h2 className="text-base font-bold">{currentSemester.name}</h2>
                 </div>
-                <span className={`text-xs font-mono ${mutedText}`}>
+                <span className={`text-sm font-mono font-semibold ${mutedText}`}>
                   {currentCourses.reduce((s, c) => s + c.units, 0)} units
                 </span>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {currentCourses.map(course => (
                   <CourseCard key={course.id} course={course} onClick={onEditCourse} compact />
                 ))}
                 {currentCourses.length === 0 && (
-                  <p className={`text-xs py-4 text-center ${mutedText}`}>No courses this semester</p>
+                  <p className={`text-sm py-6 text-center ${mutedText}`}>No courses this semester</p>
                 )}
               </div>
             </div>
@@ -181,21 +215,26 @@ export default function Dashboard({ onEditCourse }) {
 
           {/* Alerts */}
           {alerts.length > 0 && (
-            <div className={`${cardCls} p-5`}>
-              <div className="flex items-center gap-2 mb-3">
-                <AlertTriangle size={14} className="text-amber-400" />
-                <h2 className="text-sm font-semibold">Alerts</h2>
+            <div className={`${cardCls} p-6`}>
+              <div className="flex items-center gap-2 mb-4">
+                <AlertTriangle size={16} className="text-amber-400" />
+                <h2 className="text-base font-bold">Alerts</h2>
+                <span className={`text-xs font-mono px-2 py-0.5 rounded-full ${darkMode ? 'bg-amber-400/10 text-amber-400' : 'bg-amber-50 text-amber-600'}`}>
+                  {alerts.length}
+                </span>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {alerts.slice(0, 6).map((a, i) => (
-                  <p key={i} className={`text-[11px] leading-relaxed flex items-start gap-2
+                  <div key={i} className={`flex items-start gap-3 text-sm leading-relaxed
                     ${a.type === 'error' ? 'text-red-400' : a.type === 'warning' ? 'text-amber-400' : mutedText}
                   `}>
-                    <span className="shrink-0 mt-1">
+                    <span className={`shrink-0 mt-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold
+                      ${a.type === 'error' ? 'bg-red-400/10' : a.type === 'warning' ? 'bg-amber-400/10' : darkMode ? 'bg-[#27272a]' : 'bg-[#f4f4f5]'}
+                    `}>
                       {a.type === 'error' ? '!' : a.type === 'warning' ? '!' : 'i'}
                     </span>
-                    {a.msg}
-                  </p>
+                    <span>{a.msg}</span>
+                  </div>
                 ))}
               </div>
             </div>
@@ -208,16 +247,16 @@ export default function Dashboard({ onEditCourse }) {
 
 function StatCard({ icon: Icon, label, value, sub, color, darkMode }) {
   return (
-    <div className={`p-4 rounded-xl border ${darkMode ? 'bg-[#111111] border-[#1e1e1e]' : 'bg-[#ede9e3] border-[#d6d3cd]'}`}>
-      <div className="flex items-center gap-2 mb-2">
-        <div className="w-6 h-6 rounded-md flex items-center justify-center" style={{ backgroundColor: `${color}15` }}>
-          <Icon size={13} style={{ color }} />
+    <div className={`p-5 rounded-2xl border ${darkMode ? 'bg-[#18181b] border-[#27272a]' : 'bg-white border-[#e4e4e7]'}`}>
+      <div className="flex items-center gap-2.5 mb-3">
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${color}15` }}>
+          <Icon size={16} style={{ color }} />
         </div>
-        <span className={`text-[11px] font-medium ${darkMode ? 'text-[#6b7280]' : 'text-[#78716c]'}`}>{label}</span>
+        <span className={`text-sm font-medium ${darkMode ? 'text-[#a1a1aa]' : 'text-[#71717a]'}`}>{label}</span>
       </div>
-      <div className="flex items-baseline gap-1.5">
-        <span className="text-2xl font-mono font-bold">{Math.round(value)}</span>
-        <span className={`text-[11px] ${darkMode ? 'text-[#4a5568]' : 'text-[#94a3b8]'}`}>{sub}</span>
+      <div className="flex items-baseline gap-2">
+        <span className="text-3xl font-mono font-bold">{Math.round(value)}</span>
+        <span className={`text-sm ${darkMode ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>{sub}</span>
       </div>
     </div>
   );
