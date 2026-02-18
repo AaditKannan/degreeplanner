@@ -41,18 +41,18 @@ export default function Dashboard({ onEditCourse }) {
       return { current: done.length, total: bucket.requiredCount || 0 };
     }
     return [
-      { label: 'Lower Div Math', ...calc('meche-lower-math'), color: '#60a5fa' },
-      { label: 'Lower Div Physics', ...calc('meche-lower-physics'), color: '#60a5fa' },
-      { label: 'Lower Div Chem', ...calc('meche-lower-chem'), color: '#60a5fa' },
-      { label: 'Lower Div Engineering', ...calc('meche-lower-eng'), color: '#60a5fa' },
-      { label: 'ME Upper Core', ...calc('meche-upper-core'), color: '#3b82f6' },
-      { label: 'Tech Electives', ...calc('meche-tech-elective'), color: '#8b5cf6' },
-      { label: 'EECS Lower Div', ...calc('eecs-lower'), color: '#fbbf24' },
-      { label: 'EECS Upper Div', ...calc('eecs-upper'), color: '#f59e0b' },
-      { label: 'H&SS Upper Div', ...calc('hss-upper-div'), color: '#34d399' },
-      { label: 'H&SS Additional', ...calc('hss-additional'), color: '#34d399' },
-      { label: 'American Cultures', ...calc('american-cultures'), color: '#34d399' },
-      { label: 'Reading & Comp', ...calc('reading-comp'), color: '#34d399' },
+      { label: 'Lower Div Math', ...calc('meche-lower-math'), color: '#e67e22' },
+      { label: 'Lower Div Physics', ...calc('meche-lower-physics'), color: '#e67e22' },
+      { label: 'Lower Div Chem', ...calc('meche-lower-chem'), color: '#e67e22' },
+      { label: 'Lower Div Engineering', ...calc('meche-lower-eng'), color: '#e67e22' },
+      { label: 'ME Upper Core', ...calc('meche-upper-core'), color: '#d35400' },
+      { label: 'Tech Electives', ...calc('meche-tech-elective'), color: '#9b59b6' },
+      { label: 'EECS Lower Div', ...calc('eecs-lower'), color: '#2ecc71' },
+      { label: 'EECS Upper Div', ...calc('eecs-upper'), color: '#27ae60' },
+      { label: 'H&SS Upper Div', ...calc('hss-upper-div'), color: '#3498db' },
+      { label: 'H&SS Additional', ...calc('hss-additional'), color: '#3498db' },
+      { label: 'American Cultures', ...calc('american-cultures'), color: '#1abc9c' },
+      { label: 'Reading & Comp', ...calc('reading-comp'), color: '#1abc9c' },
     ];
   }, [buckets, state.courses]);
 
@@ -79,8 +79,8 @@ export default function Dashboard({ onEditCourse }) {
   }, [courses, progressGroups]);
 
   const totalPct = Math.min(100, Math.round(((stats.completedUnits + stats.inProgressUnits) / 120) * 100));
-  const cardCls = `rounded-2xl border ${darkMode ? 'bg-[#151922] border-[#1e2736]' : 'bg-white border-[#e2e8f0]'}`;
-  const mutedText = darkMode ? 'text-[#64748b]' : 'text-[#94a3b8]';
+  const cardCls = `rounded-lg border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`;
+  const mutedText = darkMode ? 'text-[#666]' : 'text-[#999]';
 
   // Calculate "streak" - consecutive semesters with courses
   const semesterCount = Object.values(state.semesters).filter(s => s.name !== 'AP Credit' && s.courseIds.length > 0).length;
@@ -89,41 +89,41 @@ export default function Dashboard({ onEditCourse }) {
     <div className="space-y-8">
       {/* Hero stats row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard icon={CheckCircle} label="Completed" value={stats.completedUnits} sub="units" color="#22c55e" darkMode={darkMode} />
-        <StatCard icon={Clock} label="In Progress" value={stats.inProgressUnits} sub="units" color="#3b82f6" darkMode={darkMode} />
-        <StatCard icon={Target} label="Planned" value={stats.plannedUnits} sub="units" color="#8b5cf6" darkMode={darkMode} />
-        <StatCard icon={TrendingUp} label="Remaining" value={Math.max(0, 120 - stats.completedUnits - stats.inProgressUnits - stats.plannedUnits)} sub="to 120" color="#64748b" darkMode={darkMode} />
+        <StatCard icon={CheckCircle} label="Completed" value={stats.completedUnits} sub="units" color="#2ecc71" darkMode={darkMode} />
+        <StatCard icon={Clock} label="In Progress" value={stats.inProgressUnits} sub="units" color="#e67e22" darkMode={darkMode} />
+        <StatCard icon={Target} label="Planned" value={stats.plannedUnits} sub="units" color="#9b59b6" darkMode={darkMode} />
+        <StatCard icon={TrendingUp} label="Remaining" value={Math.max(0, 120 - stats.completedUnits - stats.inProgressUnits - stats.plannedUnits)} sub="to 120" color="#666" darkMode={darkMode} />
       </div>
 
       {/* Overall progress bar — big and prominent */}
       <div className={`${cardCls} p-8`}>
         <div className="flex items-end justify-between mb-5">
           <div>
-            <h2 className={`text-xl font-bold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>Degree Progress</h2>
-            <p className={`text-sm mt-1 ${mutedText}`}>
+            <h2 className={`text-xl font-bold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>Degree Progress</h2>
+            <p className={`text-sm mt-1 ${darkMode ? 'text-[#999]' : 'text-[#666]'}`}>
               {Math.round(stats.completedUnits + stats.inProgressUnits)} of 120 units completed or in progress
             </p>
           </div>
           <div className="text-right">
-            <span className={`text-[40px] font-mono font-black ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>{totalPct}</span>
-            <span className={`text-lg font-normal ml-0.5 ${darkMode ? 'text-[#94a3b8]' : 'text-[#475569]'}`}>%</span>
+            <span className={`text-4xl font-mono font-black ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{totalPct}</span>
+            <span className={`text-lg font-normal ml-0.5 ${darkMode ? 'text-[#666]' : 'text-[#999]'}`}>%</span>
           </div>
         </div>
-        <div className={`h-3 rounded-full overflow-hidden ${darkMode ? 'bg-[#1b2130]' : 'bg-[#f1f5f9]'}`}>
+        <div className={`h-2.5 rounded-full overflow-hidden ${darkMode ? 'bg-[#222]' : 'bg-[#f0f0f0]'}`}>
           <div
             className="h-full rounded-full transition-all duration-1000 ease-out"
-            style={{ width: `${totalPct}%`, background: 'linear-gradient(90deg, #3b82f6, #22c55e)' }}
+            style={{ width: `${totalPct}%`, background: 'linear-gradient(90deg, #e67e22, #2ecc71)' }}
           />
         </div>
         <div className="flex flex-wrap gap-6 mt-4">
-          <span className={`flex items-center gap-2 text-sm ${darkMode ? 'text-[#94a3b8]' : 'text-[#475569]'}`}>
-            <span className="w-2 h-2 rounded-full bg-[#22c55e]" /> Completed ({Math.round(stats.completedUnits)}u)
+          <span className={`flex items-center gap-2 text-sm ${darkMode ? 'text-[#999]' : 'text-[#666]'}`}>
+            <span className="w-2 h-2 rounded-full bg-[#2ecc71]" /> Completed ({Math.round(stats.completedUnits)}u)
           </span>
-          <span className={`flex items-center gap-2 text-sm ${darkMode ? 'text-[#94a3b8]' : 'text-[#475569]'}`}>
-            <span className="w-2 h-2 rounded-full bg-[#3b82f6]" /> In Progress ({Math.round(stats.inProgressUnits)}u)
+          <span className={`flex items-center gap-2 text-sm ${darkMode ? 'text-[#999]' : 'text-[#666]'}`}>
+            <span className="w-2 h-2 rounded-full bg-[#e67e22]" /> In Progress ({Math.round(stats.inProgressUnits)}u)
           </span>
-          <span className={`flex items-center gap-2 text-sm ${darkMode ? 'text-[#94a3b8]' : 'text-[#475569]'}`}>
-            <span className="w-2 h-2 rounded-full bg-[#a78bfa]" /> Planned ({Math.round(stats.plannedUnits)}u)
+          <span className={`flex items-center gap-2 text-sm ${darkMode ? 'text-[#999]' : 'text-[#666]'}`}>
+            <span className="w-2 h-2 rounded-full bg-[#9b59b6]" /> Planned ({Math.round(stats.plannedUnits)}u)
           </span>
         </div>
       </div>
@@ -132,10 +132,10 @@ export default function Dashboard({ onEditCourse }) {
         {/* Requirement Progress — left 3 cols */}
         <div className={`lg:col-span-3 ${cardCls} p-6`}>
           <div className="flex items-center justify-between mb-5">
-            <h2 className={`text-lg font-semibold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>Requirement Progress</h2>
+            <h2 className={`text-base font-semibold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>Requirement Progress</h2>
             <button
               onClick={() => dispatch({ type: 'SET_PAGE', payload: 'requirements' })}
-              className={`text-xs font-medium flex items-center gap-1 ${darkMode ? 'text-[#60a5fa] hover:text-[#93c5fd]' : 'text-[#3b82f6] hover:text-[#2563eb]'}`}
+              className="text-xs font-medium flex items-center gap-1 text-[#e67e22] hover:text-[#d35400]"
             >
               View all <ArrowRight size={12} />
             </button>
@@ -148,17 +148,17 @@ export default function Dashboard({ onEditCourse }) {
                 <div key={g.label}>
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="flex items-center gap-2">
-                      {complete && <CheckCircle size={14} className="text-[#22c55e]" />}
-                      <span className={`text-sm font-medium ${complete ? 'text-[#22c55e]' : darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>{g.label}</span>
+                      {complete && <CheckCircle size={14} className="text-[#2ecc71]" />}
+                      <span className={`text-sm font-medium ${complete ? 'text-[#2ecc71]' : darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{g.label}</span>
                     </div>
-                    <span className={`text-xs font-mono font-semibold ${complete ? 'text-[#22c55e]' : mutedText}`}>
+                    <span className={`text-xs font-mono font-semibold ${complete ? 'text-[#2ecc71]' : mutedText}`}>
                       {g.current}/{g.total}{g.isUnits ? 'u' : ''}
                     </span>
                   </div>
-                  <div className={`h-1.5 rounded-full overflow-hidden ${darkMode ? 'bg-[#1b2130]' : 'bg-[#f1f5f9]'}`}>
+                  <div className={`h-1.5 rounded-full overflow-hidden ${darkMode ? 'bg-[#222]' : 'bg-[#f0f0f0]'}`}>
                     <div
                       className="h-full rounded-full transition-all duration-700"
-                      style={{ width: `${pct}%`, backgroundColor: complete ? '#22c55e' : g.color }}
+                      style={{ width: `${pct}%`, backgroundColor: complete ? '#2ecc71' : g.color }}
                     />
                   </div>
                 </div>
@@ -171,21 +171,21 @@ export default function Dashboard({ onEditCourse }) {
         <div className="lg:col-span-2 space-y-6">
           {/* Quick Stats */}
           <div className={`${cardCls} p-6`}>
-            <h2 className={`text-lg font-semibold mb-4 ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>Quick Stats</h2>
+            <h2 className={`text-base font-semibold mb-4 ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>Quick Stats</h2>
             <div className="grid grid-cols-2 gap-4">
-              <div className={`p-3 rounded-xl ${darkMode ? 'bg-[#0f1115]' : 'bg-[#f8fafc]'}`}>
+              <div className={`p-3 rounded-lg ${darkMode ? 'bg-[#222]' : 'bg-[#f5f5f5]'}`}>
                 <div className="flex items-center gap-2 mb-1">
-                  <BookOpen size={14} className="text-[#3b82f6]" />
+                  <BookOpen size={14} className="text-[#e67e22]" />
                   <span className={`text-xs font-medium ${mutedText}`}>Courses</span>
                 </div>
-                <p className={`text-2xl font-mono font-bold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>{courses.length}</p>
+                <p className={`text-2xl font-mono font-bold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{courses.length}</p>
               </div>
-              <div className={`p-3 rounded-xl ${darkMode ? 'bg-[#0f1115]' : 'bg-[#f8fafc]'}`}>
+              <div className={`p-3 rounded-lg ${darkMode ? 'bg-[#222]' : 'bg-[#f5f5f5]'}`}>
                 <div className="flex items-center gap-2 mb-1">
-                  <Flame size={14} className="text-[#f59e0b]" />
+                  <Flame size={14} className="text-[#e67e22]" />
                   <span className={`text-xs font-medium ${mutedText}`}>Semesters</span>
                 </div>
-                <p className={`text-2xl font-mono font-bold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>{semesterCount}</p>
+                <p className={`text-2xl font-mono font-bold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{semesterCount}</p>
               </div>
             </div>
           </div>
@@ -195,8 +195,8 @@ export default function Dashboard({ onEditCourse }) {
             <div className={`${cardCls} p-6`}>
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <Zap size={16} className="text-[#3b82f6]" />
-                  <h2 className={`text-lg font-semibold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>{currentSemester.name}</h2>
+                  <Zap size={16} className="text-[#e67e22]" />
+                  <h2 className={`text-base font-semibold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{currentSemester.name}</h2>
                 </div>
                 <span className={`text-sm font-mono font-semibold ${mutedText}`}>
                   {currentCourses.reduce((s, c) => s + c.units, 0)} units
@@ -217,22 +217,20 @@ export default function Dashboard({ onEditCourse }) {
           {alerts.length > 0 && (
             <div className={`${cardCls} p-6`}>
               <div className="flex items-center gap-2 mb-4">
-                <AlertTriangle size={16} className="text-[#f59e0b]" />
-                <h2 className={`text-lg font-semibold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>Alerts</h2>
-                <span className={`text-xs font-mono px-2 py-0.5 rounded-full ${darkMode ? 'bg-[#f59e0b]/10 text-[#f59e0b]' : 'bg-amber-50 text-amber-600'}`}>
+                <AlertTriangle size={16} className="text-[#e67e22]" />
+                <h2 className={`text-base font-semibold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>Alerts</h2>
+                <span className={`text-xs font-mono px-2 py-0.5 rounded-full ${darkMode ? 'bg-[#e67e22]/10 text-[#e67e22]' : 'bg-[#e67e22]/10 text-[#e67e22]'}`}>
                   {alerts.length}
                 </span>
               </div>
               <div className="space-y-3">
                 {alerts.slice(0, 6).map((a, i) => (
                   <div key={i} className={`flex items-start gap-3 text-sm leading-relaxed
-                    ${a.type === 'error' ? 'text-[#ef4444]' : a.type === 'warning' ? 'text-[#f59e0b]' : mutedText}
+                    ${a.type === 'error' ? 'text-[#e74c3c]' : a.type === 'warning' ? 'text-[#e67e22]' : darkMode ? 'text-[#999]' : 'text-[#666]'}
                   `}>
-                    <span className={`shrink-0 mt-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold
-                      ${a.type === 'error' ? 'bg-[#ef4444]/10' : a.type === 'warning' ? 'bg-[#f59e0b]/10' : darkMode ? 'bg-[#1b2130]' : 'bg-[#f1f5f9]'}
-                    `}>
-                      {a.type === 'error' ? '!' : a.type === 'warning' ? '!' : 'i'}
-                    </span>
+                    <span className={`shrink-0 mt-0.5 w-1 h-4 rounded-full
+                      ${a.type === 'error' ? 'bg-[#e74c3c]' : a.type === 'warning' ? 'bg-[#e67e22]' : darkMode ? 'bg-[#2a2a2a]' : 'bg-[#e5e5e5]'}
+                    `} />
                     <span>{a.msg}</span>
                   </div>
                 ))}
@@ -247,16 +245,16 @@ export default function Dashboard({ onEditCourse }) {
 
 function StatCard({ icon: Icon, label, value, sub, color, darkMode }) {
   return (
-    <div className={`p-5 rounded-2xl border ${darkMode ? 'bg-[#151922] border-[#1e2736]' : 'bg-white border-[#e2e8f0]'}`}>
+    <div className={`p-5 rounded-lg border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`}>
       <div className="flex items-center gap-2.5 mb-3">
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${color}1a` }}>
+        <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${color}1a` }}>
           <Icon size={16} style={{ color }} />
         </div>
-        <span className="text-[13px] font-medium text-[#94a3b8]">{label}</span>
+        <span className={`text-[13px] font-medium ${darkMode ? 'text-[#666]' : 'text-[#999]'}`}>{label}</span>
       </div>
       <div className="flex items-baseline gap-2">
-        <span className={`text-[32px] font-mono font-bold ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>{Math.round(value)}</span>
-        <span className={`text-sm ${darkMode ? 'text-[#475569]' : 'text-[#94a3b8]'}`}>{sub}</span>
+        <span className={`text-3xl font-mono font-bold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{Math.round(value)}</span>
+        <span className={`text-sm ${darkMode ? 'text-[#666]' : 'text-[#999]'}`}>{sub}</span>
       </div>
     </div>
   );

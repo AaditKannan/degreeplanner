@@ -28,16 +28,18 @@ export default function TopBar({ onQuickAdd }) {
     : null;
 
   return (
-    <header className={`sticky top-0 z-30 h-16 flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 backdrop-blur-md
-      ${darkMode ? 'bg-[#0f1115]/80 border-b border-[#1e2736]' : 'bg-[#f8fafc]/80 border-b border-[#e2e8f0]'}
+    <header className={`sticky top-0 z-30 h-14 flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 backdrop-blur-md
+      ${darkMode ? 'bg-[#111]/90 border-b border-[#2a2a2a]' : 'bg-[#fafafa]/90 border-b border-[#e5e5e5]'}
     `}>
       <div className="flex items-center gap-4 pl-12 lg:pl-0">
         <div>
-          <h1 className={`text-2xl font-bold leading-tight ${darkMode ? 'text-[#f1f5f9]' : 'text-[#0f172a]'}`}>
+          <h1 className={`font-semibold leading-tight ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}
+            style={{ fontSize: '20px' }}
+          >
             {PAGE_TITLES[activePage] || ''}
           </h1>
           <p
-            className={`hidden sm:block ${darkMode ? 'text-[#64748b]' : 'text-[#475569]'}`}
+            className={`hidden sm:block ${darkMode ? 'text-[#666]' : 'text-[#999]'}`}
             style={{ fontSize: '13px' }}
           >
             {PAGE_DESCRIPTIONS[activePage] || ''}
@@ -45,7 +47,7 @@ export default function TopBar({ onQuickAdd }) {
         </div>
         {currentSemester && (
           <span
-            className="font-medium px-2.5 py-1 rounded-full hidden sm:inline-block bg-[#3b82f6]/10 text-[#3b82f6]"
+            className="font-medium px-2.5 py-1 rounded-full hidden sm:inline-block bg-[#e67e22]/10 text-[#e67e22]"
             style={{ fontSize: '12px' }}
           >
             {currentSemester.name}
@@ -56,8 +58,8 @@ export default function TopBar({ onQuickAdd }) {
       <div className="flex items-center gap-2">
         <button
           onClick={onQuickAdd}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl font-semibold transition-all
-            bg-[#3b82f6] text-white hover:bg-[#2563eb] shadow-lg shadow-[#3b82f6]/20"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all
+            bg-[#e67e22] text-white hover:bg-[#d35400] shadow-sm"
           style={{ fontSize: '14px' }}
         >
           <Plus size={16} strokeWidth={2.5} />
@@ -66,8 +68,8 @@ export default function TopBar({ onQuickAdd }) {
 
         <button
           onClick={() => dispatch({ type: 'TOGGLE_DARK_MODE' })}
-          className={`p-2.5 rounded-xl transition-colors
-            ${darkMode ? 'hover:bg-[#1b2130] text-[#64748b] hover:text-[#94a3b8]' : 'hover:bg-[#f1f5f9] text-[#475569] hover:text-[#0f172a]'}
+          className={`p-2.5 rounded-lg transition-colors
+            ${darkMode ? 'hover:bg-[#222] text-[#666] hover:text-[#999]' : 'hover:bg-[#f5f5f5] text-[#999] hover:text-[#1a1a1a]'}
           `}
         >
           {darkMode ? <Sun size={18} /> : <Moon size={18} />}

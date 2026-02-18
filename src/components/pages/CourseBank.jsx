@@ -75,10 +75,11 @@ export default function CourseBank({ onEditCourse }) {
     return result;
   }, [courses, search, statusFilter, categoryFilter, sortBy, sortDir]);
 
-  const cardCls = `rounded-2xl border ${darkMode ? 'bg-[#151922] border-[#1e2736]' : 'bg-white border-[#e2e8f0]'}`;
-  const borderCls = darkMode ? 'border-[#1e2736]' : 'border-[#e2e8f0]';
-  const mutedText = darkMode ? 'text-[#64748b]' : 'text-[#94a3b8]';
-  const inputCls = `px-4 py-2.5 rounded-xl border text-sm ${borderCls} ${darkMode ? 'bg-[#0f1115] text-[#f1f5f9]' : 'bg-[#f8fafc] text-[#0f172a]'} focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/30`;
+  const cardCls = `rounded-lg border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`;
+  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e5e5e5]';
+  const mutedText = darkMode ? 'text-[#666]' : 'text-[#999]';
+  const secondaryText = darkMode ? 'text-[#999]' : 'text-[#666]';
+  const inputCls = `px-4 py-2.5 rounded-lg border text-sm ${darkMode ? 'bg-[#111] border-[#2a2a2a] text-[#e8e8e8]' : 'bg-[#f5f5f5] border-[#e5e5e5] text-[#1a1a1a]'} focus:outline-none focus:ring-2 focus:ring-[#e67e22]/30`;
 
   function toggleSort(col) {
     if (sortBy === col) setSortDir(d => d === 'asc' ? 'desc' : 'asc');
@@ -86,8 +87,8 @@ export default function CourseBank({ onEditCourse }) {
   }
 
   const SortIcon = ({ col }) => {
-    if (sortBy !== col) return <ArrowUpDown size={12} className="text-[#475569]" />;
-    return sortDir === 'asc' ? <ChevronUp size={12} /> : <ChevronDown size={12} />;
+    if (sortBy !== col) return <ArrowUpDown size={12} className={mutedText} />;
+    return sortDir === 'asc' ? <ChevronUp size={12} className="text-[#e67e22]" /> : <ChevronDown size={12} className="text-[#e67e22]" />;
   };
 
   const statusCounts = useMemo(() => {
@@ -110,15 +111,15 @@ export default function CourseBank({ onEditCourse }) {
             <button
               key={s.value}
               onClick={() => setStatusFilter(isActive ? 'all' : s.value)}
-              className={`flex items-center gap-2.5 px-4 py-2 rounded-xl text-sm font-medium transition-all border ${
+              className={`flex items-center gap-2.5 px-4 py-2 rounded-full text-sm font-medium transition-all border ${
                 isActive
                   ? ''
-                  : `${borderCls} ${darkMode ? 'hover:bg-[#1b2130]' : 'hover:bg-[#f1f5f9]'}`
+                  : `${borderCls} ${darkMode ? 'hover:bg-[#222]' : 'hover:bg-[#f5f5f5]'}`
               }`}
               style={isActive ? {
-                backgroundColor: `${conf.color}1a`,
+                backgroundColor: `${conf.color}26`,
                 color: conf.color,
-                borderColor: `${conf.color}33`,
+                borderColor: `${conf.color}40`,
               } : undefined}
             >
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: conf.color }} />
@@ -155,16 +156,16 @@ export default function CourseBank({ onEditCourse }) {
               <option key={opt.value} value={opt.value}>{opt.label}</option>
             ))}
           </select>
-          <div className={`flex gap-1 p-1 rounded-xl border ${borderCls}`}>
+          <div className={`flex gap-1 p-1 rounded-lg border ${borderCls}`}>
             <button
               onClick={() => setViewMode('table')}
-              className={`p-2 rounded-lg transition-colors ${viewMode === 'table' ? (darkMode ? 'bg-[#1b2130]' : 'bg-[#f1f5f9]') : ''}`}
+              className={`p-2 rounded-lg transition-colors ${viewMode === 'table' ? (darkMode ? 'bg-[#222]' : 'bg-[#f5f5f5]') : ''}`}
             >
               <List size={16} />
             </button>
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? (darkMode ? 'bg-[#1b2130]' : 'bg-[#f1f5f9]') : ''}`}
+              className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? (darkMode ? 'bg-[#222]' : 'bg-[#f5f5f5]') : ''}`}
             >
               <Grid3X3 size={16} />
             </button>
@@ -172,11 +173,11 @@ export default function CourseBank({ onEditCourse }) {
         </div>
 
         {hasFilters && (
-          <div className="flex items-center gap-3 mt-4 pt-4 border-t" style={{ borderColor: darkMode ? '#1e2736' : '#e2e8f0' }}>
-            <span className={`text-sm ${mutedText}`}>Showing {filtered.length} of {courses.length}</span>
+          <div className="flex items-center gap-3 mt-4 pt-4 border-t" style={{ borderColor: darkMode ? '#2a2a2a' : '#e5e5e5' }}>
+            <span className={`text-sm ${secondaryText}`}>Showing {filtered.length} of {courses.length}</span>
             <button
               onClick={() => { setSearch(''); setStatusFilter('all'); setCategoryFilter('all'); }}
-              className={`text-sm px-3 py-1 rounded-lg border ${borderCls} ${darkMode ? 'hover:bg-[#1b2130]' : 'hover:bg-[#f1f5f9]'}`}
+              className={`text-sm px-3 py-1 rounded-lg border ${borderCls} ${darkMode ? 'hover:bg-[#222]' : 'hover:bg-[#f5f5f5]'}`}
             >
               Clear all
             </button>
@@ -190,30 +191,30 @@ export default function CourseBank({ onEditCourse }) {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className={darkMode ? 'bg-[#0f1115]' : 'bg-[#f8fafc]'}>
+                <tr className={darkMode ? 'bg-[#222]' : 'bg-[#f5f5f5]'}>
                   <th className="text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider">
-                    <button onClick={() => toggleSort('code')} className={`flex items-center gap-2 text-[#475569] hover:text-current transition-colors`}>
+                    <button onClick={() => toggleSort('code')} className={`flex items-center gap-2 ${mutedText} hover:text-current transition-colors`}>
                       Course <SortIcon col="code" />
                     </button>
                   </th>
-                  <th className={`text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider text-[#475569]`}>Title</th>
+                  <th className={`text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider ${mutedText}`}>Title</th>
                   <th className="text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider">
-                    <button onClick={() => toggleSort('units')} className={`flex items-center gap-2 text-[#475569] hover:text-current transition-colors`}>
+                    <button onClick={() => toggleSort('units')} className={`flex items-center gap-2 ${mutedText} hover:text-current transition-colors`}>
                       Units <SortIcon col="units" />
                     </button>
                   </th>
-                  <th className={`text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider text-[#475569]`}>Category</th>
+                  <th className={`text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider ${mutedText}`}>Category</th>
                   <th className="text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider">
-                    <button onClick={() => toggleSort('status')} className={`flex items-center gap-2 text-[#475569] hover:text-current transition-colors`}>
+                    <button onClick={() => toggleSort('status')} className={`flex items-center gap-2 ${mutedText} hover:text-current transition-colors`}>
                       Status <SortIcon col="status" />
                     </button>
                   </th>
                   <th className="text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider">
-                    <button onClick={() => toggleSort('semester')} className={`flex items-center gap-2 text-[#475569] hover:text-current transition-colors`}>
+                    <button onClick={() => toggleSort('semester')} className={`flex items-center gap-2 ${mutedText} hover:text-current transition-colors`}>
                       Semester <SortIcon col="semester" />
                     </button>
                   </th>
-                  <th className={`text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider text-[#475569]`}>Grade</th>
+                  <th className={`text-left px-5 py-3.5 font-semibold text-[11px] uppercase tracking-wider ${mutedText}`}>Grade</th>
                 </tr>
               </thead>
               <tbody>
@@ -223,7 +224,7 @@ export default function CourseBank({ onEditCourse }) {
                     onClick={() => onEditCourse(course)}
                     className={`cursor-pointer transition-colors
                       ${idx !== 0 ? `border-t ${borderCls}` : ''}
-                      ${darkMode ? 'hover:bg-[#1b2130]/50' : 'hover:bg-[#f1f5f9]'}
+                      ${darkMode ? 'hover:bg-[#222]' : 'hover:bg-[#f5f5f5]'}
                     `}
                   >
                     <td className="px-5 py-3.5">
@@ -244,7 +245,7 @@ export default function CourseBank({ onEditCourse }) {
                       </div>
                     </td>
                     <td className="px-5 py-3.5"><StatusBadge status={course.status} /></td>
-                    <td className={`px-5 py-3.5 text-sm ${mutedText}`}>{course.semester || '—'}</td>
+                    <td className={`px-5 py-3.5 text-sm ${secondaryText}`}>{course.semester || '—'}</td>
                     <td className="px-5 py-3.5">
                       <span className={`font-mono text-sm ${course.grade ? 'font-semibold' : mutedText}`}>
                         {course.grade || '—'}
@@ -259,7 +260,7 @@ export default function CourseBank({ onEditCourse }) {
                       <p className={`text-base font-medium mb-1`}>
                         {courses.length === 0 ? 'No courses yet' : 'No courses match your filters'}
                       </p>
-                      <p className={`text-sm ${mutedText}`}>
+                      <p className={`text-sm ${secondaryText}`}>
                         {courses.length === 0
                           ? 'Add your first course to get started.'
                           : 'Try adjusting your search or filters.'}
@@ -283,7 +284,7 @@ export default function CourseBank({ onEditCourse }) {
               <p className={`text-base font-medium mb-1`}>
                 {courses.length === 0 ? 'No courses yet' : 'No courses match your filters'}
               </p>
-              <p className={`text-sm ${mutedText}`}>
+              <p className={`text-sm ${secondaryText}`}>
                 {courses.length === 0
                   ? 'Add your first course to get started.'
                   : 'Try adjusting your search or filters.'}

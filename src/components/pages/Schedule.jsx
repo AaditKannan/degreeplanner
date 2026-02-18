@@ -68,10 +68,11 @@ export default function Schedule({ onEditCourse }) {
     return conflictSet;
   }, [blocks]);
 
-  const cardCls = `rounded-2xl border ${darkMode ? 'bg-[#151922] border-[#1e2736]' : 'bg-white border-[#e2e8f0]'}`;
-  const borderCls = darkMode ? 'border-[#1e2736]' : 'border-[#e2e8f0]';
-  const mutedText = darkMode ? 'text-[#64748b]' : 'text-[#94a3b8]';
-  const selectCls = `px-4 py-2 rounded-xl border text-sm font-medium ${borderCls} ${darkMode ? 'bg-[#0f1115] text-[#f1f5f9]' : 'bg-[#f8fafc] text-[#0f172a]'} focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/30`;
+  const cardCls = `rounded-lg border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`;
+  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e5e5e5]';
+  const mutedText = darkMode ? 'text-[#666]' : 'text-[#999]';
+  const secondaryText = darkMode ? 'text-[#999]' : 'text-[#666]';
+  const selectCls = `px-4 py-2 rounded-lg border text-sm font-medium ${borderCls} ${darkMode ? 'bg-[#111] text-[#e8e8e8]' : 'bg-[#fafafa] text-[#1a1a1a]'} focus:outline-none focus:ring-2 focus:ring-[#e67e22]/30`;
 
   const totalUnits = semCourses.reduce((s, c) => s + c.units, 0);
 
@@ -80,7 +81,7 @@ export default function Schedule({ onEditCourse }) {
       {/* Semester selector bar */}
       <div className={`${cardCls} p-5 flex items-center justify-between flex-wrap gap-4`}>
         <div className="flex items-center gap-4">
-          <Calendar size={18} className="text-[#3b82f6]" />
+          <Calendar size={18} className="text-[#e67e22]" />
           <select
             className={selectCls}
             value={selectedSemId || ''}
@@ -94,10 +95,10 @@ export default function Schedule({ onEditCourse }) {
           </select>
         </div>
         <div className="flex items-center gap-5">
-          <span className={`text-sm ${mutedText}`}>{semCourses.length} courses</span>
-          <span className="text-sm font-mono font-bold">{totalUnits} units</span>
+          <span className={`text-sm ${secondaryText}`}>{semCourses.length} courses</span>
+          <span className={`text-sm font-mono font-bold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{totalUnits} units</span>
           {conflicts.size > 0 && (
-            <span className="flex items-center gap-1.5 text-sm text-[#ef4444] font-medium">
+            <span className="flex items-center gap-1.5 text-sm text-[#e74c3c] font-medium">
               <AlertTriangle size={14} />
               {conflicts.size} conflicts
             </span>
@@ -107,9 +108,9 @@ export default function Schedule({ onEditCourse }) {
 
       {blocks.length === 0 ? (
         <div className={`${cardCls} p-20 text-center`}>
-          <Clock size={36} className="mx-auto mb-4 text-[#475569]" />
-          <p className="text-lg font-semibold mb-2">No schedule to display</p>
-          <p className={`text-sm ${mutedText}`}>
+          <Clock size={36} className={`mx-auto mb-4 ${mutedText}`} />
+          <p className={`text-lg font-semibold mb-2 ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>No schedule to display</p>
+          <p className={`text-sm ${secondaryText}`}>
             {semCourses.length === 0
               ? 'No courses in this semester yet.'
               : 'Edit courses to add day/time blocks and see them here.'}
@@ -121,9 +122,9 @@ export default function Schedule({ onEditCourse }) {
             <div className="min-w-[720px]">
               {/* Day header */}
               <div className={`grid grid-cols-[72px_repeat(5,1fr)] border-b ${borderCls}`}>
-                <div className={`px-2 py-3.5 ${darkMode ? 'bg-[#0f1115]' : 'bg-[#f8fafc]'}`} />
+                <div className={`px-2 py-3.5 ${darkMode ? 'bg-[#222]' : 'bg-[#f5f5f5]'}`} />
                 {DAYS.map(day => (
-                  <div key={day} className={`px-3 py-3.5 text-sm font-bold text-center border-l ${borderCls} ${darkMode ? 'bg-[#0f1115]' : 'bg-[#f8fafc]'}`}>
+                  <div key={day} className={`px-3 py-3.5 text-[13px] font-semibold text-center border-l ${borderCls} ${darkMode ? 'bg-[#222] text-[#e8e8e8]' : 'bg-[#f5f5f5] text-[#1a1a1a]'}`}>
                     <span className="hidden sm:inline">{DAY_LABELS[day]}</span>
                     <span className="sm:hidden">{DAY_SHORT[day]}</span>
                   </div>
@@ -134,13 +135,13 @@ export default function Schedule({ onEditCourse }) {
               <div className="relative">
                 {HOURS.map(hour => (
                   <div key={hour} className={`grid grid-cols-[72px_repeat(5,1fr)] border-b ${borderCls}`} style={{ height: '56px' }}>
-                    <div className={`px-2 py-1 text-right pr-3 ${darkMode ? 'bg-[#0f1115]' : 'bg-[#f8fafc]'}`}>
-                      <span className="text-[12px] font-mono text-[#475569]">
+                    <div className={`px-2 py-1 text-right pr-3 ${darkMode ? 'bg-[#222]' : 'bg-[#f5f5f5]'}`}>
+                      <span className="font-mono text-[11px] text-[#999]">
                         {formatHour(hour)} <span className="text-[10px]">{hour < 12 ? 'AM' : 'PM'}</span>
                       </span>
                     </div>
                     {DAYS.map(day => (
-                      <div key={day} className={`border-l border-[#1e2736] ${!darkMode && 'border-[#e2e8f0]'} relative`} />
+                      <div key={day} className={`border-l ${borderCls} relative`} />
                     ))}
                   </div>
                 ))}
@@ -162,15 +163,15 @@ export default function Schedule({ onEditCourse }) {
                     <div
                       key={`${block.course.id}-${block.day}-${i}`}
                       onClick={() => onEditCourse(block.course)}
-                      className="absolute cursor-pointer rounded-lg px-2.5 py-2 overflow-hidden transition-all hover:brightness-110 hover:scale-[1.02]"
+                      className="absolute cursor-pointer rounded-md px-2.5 py-2 overflow-hidden transition-all hover:brightness-110 hover:scale-[1.02]"
                       style={{
                         top: `${topPx}px`,
                         height: `${Math.max(heightPx, 28)}px`,
                         left: `calc(72px + ${dayIdx} * ((100% - 72px) / 5) + 3px)`,
                         width: `calc((100% - 72px) / 5 - 6px)`,
-                        backgroundColor: hasConflict ? '#ef44441f' : `${color}1f`,
-                        borderLeft: `3px solid ${hasConflict ? '#ef4444' : color}`,
-                        color: hasConflict ? '#ef4444' : color,
+                        backgroundColor: hasConflict ? '#e74c3c26' : `${color}26`,
+                        borderLeft: `3px solid ${hasConflict ? '#e74c3c' : color}`,
+                        color: hasConflict ? '#e74c3c' : color,
                       }}
                     >
                       <div className="font-mono text-xs font-bold truncate">{block.course.code}</div>
@@ -194,11 +195,11 @@ export default function Schedule({ onEditCourse }) {
       {/* Course list for this semester */}
       {semCourses.length > 0 && (
         <div className={`${cardCls} p-6`}>
-          <h3 className="text-base font-bold mb-4 flex items-center gap-2">
+          <h3 className={`text-base font-bold mb-4 flex items-center gap-2 ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>
             <span>Courses this semester</span>
-            <span className={`text-sm font-mono font-normal px-2 py-0.5 rounded-lg ${darkMode ? 'bg-[#1b2130] text-[#94a3b8]' : 'bg-[#f1f5f9] text-[#64748b]'}`}>{semCourses.length}</span>
+            <span className={`text-sm font-mono font-normal px-2 py-0.5 rounded-md ${darkMode ? 'bg-[#222] text-[#999]' : 'bg-[#f5f5f5] text-[#666]'}`}>{semCourses.length}</span>
           </h3>
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             {semCourses.map(c => {
               const color = getCategoryColor(c.category);
               const hasConflict = conflicts.has(c.id);
@@ -206,20 +207,20 @@ export default function Schedule({ onEditCourse }) {
                 <div
                   key={c.id}
                   onClick={() => onEditCourse(c)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm cursor-pointer transition-colors
-                    ${darkMode ? 'hover:bg-[#1b2130]' : 'hover:bg-[#f1f5f9]'}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-md text-sm cursor-pointer transition-colors
+                    ${darkMode ? 'hover:bg-[#222]' : 'hover:bg-[#f5f5f5]'}
                   `}
                 >
-                  <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: hasConflict ? '#ef4444' : color }} />
-                  <span className="font-mono font-bold">{c.code}</span>
-                  <span className={`truncate flex-1 ${darkMode ? 'text-[#94a3b8]' : 'text-[#64748b]'}`}>{c.title}</span>
+                  <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: hasConflict ? '#e74c3c' : color }} />
+                  <span className={`font-mono font-bold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{c.code}</span>
+                  <span className={`truncate flex-1 ${secondaryText}`}>{c.title}</span>
                   {c.daysTimes?.length > 0 && (
                     <span className={`text-xs ${mutedText}`}>
                       {c.daysTimes.map(dt => dt.day).join('/')}
                     </span>
                   )}
                   <span className={`font-mono text-sm ${mutedText}`}>{c.units}u</span>
-                  {hasConflict && <AlertTriangle size={14} className="text-[#ef4444] shrink-0" />}
+                  {hasConflict && <AlertTriangle size={14} className="text-[#e74c3c] shrink-0" />}
                 </div>
               );
             })}
