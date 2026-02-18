@@ -75,8 +75,8 @@ export default function CourseBank({ onEditCourse }) {
     return result;
   }, [courses, search, statusFilter, categoryFilter, sortBy, sortDir]);
 
-  const cardCls = `rounded-lg border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`;
-  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e5e5e5]';
+  const cardCls = `rounded-xl border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e0e0e0]'}`;
+  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e0e0e0]';
   const mutedText = darkMode ? 'text-[#666]' : 'text-[#999]';
   const secondaryText = darkMode ? 'text-[#999]' : 'text-[#666]';
   const inputCls = `px-4 py-2.5 rounded-lg border text-sm ${darkMode ? 'bg-[#111] border-[#2a2a2a] text-[#e8e8e8]' : 'bg-[#f5f5f5] border-[#e5e5e5] text-[#1a1a1a]'} focus:outline-none focus:ring-2 focus:ring-[#e67e22]/30`;

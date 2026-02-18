@@ -11,7 +11,7 @@ export default function CourseCard({ course, onClick, compact = false, draggable
   const cardBg = darkMode
     ? 'bg-[#1a1a1a] hover:bg-[#222]'
     : 'bg-white hover:bg-[#f5f5f5]';
-  const borderClass = darkMode ? 'border-[#2a2a2a]' : 'border-[#e5e5e5]';
+  const borderClass = darkMode ? 'border-[#2a2a2a]' : 'border-[#e0e0e0]';
 
   if (compact) {
     return (

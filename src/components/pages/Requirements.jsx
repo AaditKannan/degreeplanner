@@ -53,31 +53,41 @@ export default function Requirements({ onEditCourse }) {
     return { done, total, pct: total > 0 ? Math.round((done / total) * 100) : 0 };
   }, [buckets, state.courses]);
 
-  const cardCls = `rounded-lg border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`;
-  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e5e5e5]';
-  const mutedText = darkMode ? 'text-[#666]' : 'text-[#999]';
+  const surface = darkMode ? 'bg-[#1a1a1a]' : 'bg-white';
+  const border = darkMode ? 'border-[#2a2a2a]' : 'border-[#e0e0e0]';
+  const cardCls = `rounded-xl border ${surface} ${border}`;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Overall progress header */}
-      <div className={`${cardCls} p-8`}>
-        <div className="flex items-center justify-between mb-4">
+      <div className={`${cardCls} p-6 sm:p-8`}>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
           <div>
-            <h2 className={`text-xl font-semibold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>Requirement Progress</h2>
-            <p className={`text-sm mt-1 ${darkMode ? 'text-[#999]' : 'text-[#666]'}`}>Based on your SAA degree audit</p>
+            <h2 className={`text-xl font-bold ${darkMode ? 'text-white' : 'text-[#1a1a1a]'}`}>
+              Requirement Progress
+            </h2>
+            <p className={`text-sm mt-1 ${darkMode ? 'text-[#888]' : 'text-[#777]'}`}>
+              Based on your SAA degree audit
+            </p>
           </div>
-          <div className="text-right">
-            <span className={`text-4xl font-mono font-black leading-none ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{overall.pct}</span>
-            <span className={`text-lg font-normal ml-0.5 ${darkMode ? 'text-[#999]' : 'text-[#666]'}`}>%</span>
+          <div className="flex items-baseline gap-1">
+            <span className={`text-5xl font-mono font-black leading-none ${darkMode ? 'text-white' : 'text-[#1a1a1a]'}`}>
+              {overall.pct}
+            </span>
+            <span className={`text-xl ${darkMode ? 'text-[#888]' : 'text-[#777]'}`}>%</span>
           </div>
         </div>
-        <div className={`h-2.5 rounded-full overflow-hidden ${darkMode ? 'bg-[#222]' : 'bg-[#e5e5e5]'}`}>
+
+        {/* Big progress bar */}
+        <div className={`h-3 rounded-full overflow-hidden ${darkMode ? 'bg-[#2a2a2a]' : 'bg-[#eee]'}`}>
           <div
             className="h-full rounded-full transition-all duration-1000 ease-out"
             style={{ width: `${overall.pct}%`, background: 'linear-gradient(90deg, #e67e22, #2ecc71)' }}
           />
         </div>
-        <div className="flex flex-wrap gap-4 mt-5">
+
+        {/* Group legend */}
+        <div className="flex flex-wrap gap-x-5 gap-y-2 mt-5">
           {sortedGroups.map(groupName => {
             const groupBuckets = grouped[groupName];
             let gDone = 0, gTotal = 0;
@@ -98,9 +108,11 @@ export default function Requirements({ onEditCourse }) {
               <div key={groupName} className="flex items-center gap-2">
                 {complete
                   ? <CheckCircle size={14} className="text-[#2ecc71]" />
-                  : <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />
+                  : <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: color }} />
                 }
-                <span className={`text-sm ${complete ? 'text-[#2ecc71] font-medium' : mutedText}`}>{groupName}</span>
+                <span className={`text-[13px] ${complete ? 'text-[#2ecc71] font-semibold' : darkMode ? 'text-[#aaa]' : 'text-[#666]'}`}>
+                  {groupName}
+                </span>
               </div>
             );
           })}
@@ -108,7 +120,7 @@ export default function Requirements({ onEditCourse }) {
       </div>
 
       {/* Requirement groups */}
-      <div className="space-y-5">
+      <div className="space-y-4">
         {sortedGroups.map(groupName => (
           <RequirementGroup
             key={groupName}
@@ -118,8 +130,7 @@ export default function Requirements({ onEditCourse }) {
             onEditCourse={onEditCourse}
             accentColor={GROUP_COLORS[groupName]}
             cardCls={cardCls}
-            borderCls={borderCls}
-            mutedText={mutedText}
+            border={border}
           />
         ))}
       </div>
@@ -127,7 +138,7 @@ export default function Requirements({ onEditCourse }) {
   );
 }
 
-function RequirementGroup({ name, buckets, darkMode, onEditCourse, accentColor, cardCls, borderCls, mutedText }) {
+function RequirementGroup({ name, buckets, darkMode, onEditCourse, accentColor, cardCls, border }) {
   const [expanded, setExpanded] = useState(true);
 
   const { state } = useApp();
@@ -149,44 +160,44 @@ function RequirementGroup({ name, buckets, darkMode, onEditCourse, accentColor, 
 
   return (
     <div className={cardCls}>
+      {/* Group header — always visible and prominent */}
       <button
         onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between px-6 py-5 hover:opacity-80 transition-opacity"
+        className={`w-full flex items-center justify-between px-5 sm:px-6 py-4 transition-colors ${darkMode ? 'hover:bg-[#1e1e1e]' : 'hover:bg-[#fafafa]'}`}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <div
-            className="w-1 h-5 rounded-full"
+            className="w-1.5 h-7 rounded-full shrink-0"
             style={{ backgroundColor: isComplete ? '#2ecc71' : accentColor }}
           />
-          {expanded ? <ChevronDown size={16} className={mutedText} /> : <ChevronRight size={16} className={mutedText} />}
-          <h2 className={`text-base font-semibold flex items-center gap-2 ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>
+          {expanded ? <ChevronDown size={18} className={darkMode ? 'text-[#666]' : 'text-[#999]'} /> : <ChevronRight size={18} className={darkMode ? 'text-[#666]' : 'text-[#999]'} />}
+          <h2 className={`text-[15px] font-bold flex items-center gap-2 ${darkMode ? 'text-white' : 'text-[#1a1a1a]'}`}>
             {name}
-            {isComplete && <CheckCircle size={15} className="text-[#2ecc71]" />}
+            {isComplete && <CheckCircle size={16} className="text-[#2ecc71]" />}
           </h2>
         </div>
-        <div className="flex items-center gap-4">
-          <div className={`w-24 h-1.5 rounded-full overflow-hidden ${darkMode ? 'bg-[#222]' : 'bg-[#e5e5e5]'}`}>
+        <div className="flex items-center gap-4 shrink-0">
+          <div className={`w-28 h-2 rounded-full overflow-hidden ${darkMode ? 'bg-[#2a2a2a]' : 'bg-[#eee]'}`}>
             <div
               className="h-full rounded-full transition-all duration-500"
               style={{ width: `${pct}%`, backgroundColor: isComplete ? '#2ecc71' : accentColor }}
             />
           </div>
-          <span className={`text-sm font-mono font-semibold ${isComplete ? 'text-[#2ecc71]' : mutedText}`}>
+          <span className={`text-[13px] font-mono font-bold min-w-[50px] text-right ${isComplete ? 'text-[#2ecc71]' : darkMode ? 'text-[#aaa]' : 'text-[#666]'}`}>
             {groupDone}/{groupTotal}
           </span>
         </div>
       </button>
 
       {expanded && (
-        <div className={`px-6 pb-6 space-y-4 border-t ${borderCls} pt-5`}>
+        <div className={`px-5 sm:px-6 pb-5 space-y-4 border-t ${border} pt-4`}>
           {buckets.map(bucket => (
             <RequirementBucket
               key={bucket.id}
               bucket={bucket}
               darkMode={darkMode}
               onEditCourse={onEditCourse}
-              borderCls={borderCls}
-              mutedText={mutedText}
+              border={border}
             />
           ))}
         </div>
@@ -195,7 +206,7 @@ function RequirementGroup({ name, buckets, darkMode, onEditCourse, accentColor, 
   );
 }
 
-function RequirementBucket({ bucket, darkMode, onEditCourse, borderCls, mutedText }) {
+function RequirementBucket({ bucket, darkMode, onEditCourse, border }) {
   const { state, dispatch } = useApp();
   const [showAssign, setShowAssign] = useState(false);
   const [assignSearch, setAssignSearch] = useState('');
@@ -218,7 +229,7 @@ function RequirementBucket({ bucket, darkMode, onEditCourse, borderCls, mutedTex
 
   const isComplete = current >= total && total > 0;
   const pct = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
-  const catColor = CATEGORY_CONFIG[bucket.category]?.color || '#666';
+  const catColor = CATEGORY_CONFIG[bucket.category]?.color || '#777';
 
   const availableCourses = Object.values(state.courses).filter(c => {
     if (bucket.linkedCourseIds.includes(c.id)) return false;
@@ -231,27 +242,31 @@ function RequirementBucket({ bucket, darkMode, onEditCourse, borderCls, mutedTex
 
   const statusIcon = (status) => {
     switch (status) {
-      case 'completed': return <Check size={13} className="text-[#2ecc71]" />;
-      case 'in-progress': return <Clock size={13} className="text-[#e67e22]" />;
-      case 'planned': return <Calendar size={13} className="text-[#9b59b6]" />;
-      case 'wishlist': return <Star size={13} className="text-[#666]" />;
+      case 'completed': return <Check size={14} className="text-[#2ecc71]" />;
+      case 'in-progress': return <Clock size={14} className="text-[#e67e22]" />;
+      case 'planned': return <Calendar size={14} className="text-[#9b59b6]" />;
+      case 'wishlist': return <Star size={14} className="text-[#777]" />;
       default: return null;
     }
   };
 
   return (
-    <div className={`rounded-lg p-5 ${darkMode ? 'bg-[#222]' : 'bg-[#f5f5f5]'}`}>
+    <div className={`rounded-lg p-4 sm:p-5 ${darkMode ? 'bg-[#222]' : 'bg-[#f7f7f7]'}`}>
+      {/* Bucket header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span className={`text-sm font-semibold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{bucket.label}</span>
-          {isComplete && <CheckCircle size={14} className="text-[#2ecc71]" />}
+          <span className={`text-[14px] font-bold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>
+            {bucket.label}
+          </span>
+          {isComplete && <CheckCircle size={15} className="text-[#2ecc71]" />}
         </div>
-        <span className={`text-sm font-mono font-semibold ${isComplete ? 'text-[#2ecc71]' : ''}`}>
+        <span className={`text-[13px] font-mono font-bold ${isComplete ? 'text-[#2ecc71]' : darkMode ? 'text-[#aaa]' : 'text-[#666]'}`}>
           {current}/{total}{unit ? ` ${unit}` : ''}
         </span>
       </div>
 
-      <div className={`h-1.5 rounded-full mb-3 ${darkMode ? 'bg-[#1a1a1a]' : 'bg-[#e5e5e5]'}`}>
+      {/* Progress bar */}
+      <div className={`h-2 rounded-full mb-4 ${darkMode ? 'bg-[#1a1a1a]' : 'bg-[#e5e5e5]'}`}>
         <div
           className="h-full rounded-full transition-all duration-500"
           style={{ width: `${pct}%`, backgroundColor: isComplete ? '#2ecc71' : catColor }}
@@ -259,24 +274,35 @@ function RequirementBucket({ bucket, darkMode, onEditCourse, borderCls, mutedTex
       </div>
 
       {bucket.description && (
-        <p className={`text-sm mb-4 leading-relaxed ${darkMode ? 'text-[#999]' : 'text-[#666]'}`}>{bucket.description}</p>
+        <p className={`text-[13px] mb-4 leading-relaxed ${darkMode ? 'text-[#999]' : 'text-[#666]'}`}>
+          {bucket.description}
+        </p>
       )}
 
-      <div className="space-y-2">
+      {/* Linked courses */}
+      <div className="space-y-1.5">
         {linkedCourses.map(course => (
           <div
             key={course.id}
             onClick={() => onEditCourse(course)}
-            className={`flex items-center gap-3 px-4 py-2.5 rounded-lg cursor-pointer text-sm transition-colors group
-              ${darkMode ? 'hover:bg-[#1a1a1a]' : 'hover:bg-[#e5e5e5]'}
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-[13px] transition-colors group
+              ${darkMode ? 'hover:bg-[#2a2a2a]' : 'hover:bg-[#eee]'}
             `}
           >
-            {statusIcon(course.status)}
-            <span className={`font-mono text-sm font-semibold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{course.code}</span>
-            <span className={`truncate flex-1 ${darkMode ? 'text-[#999]' : 'text-[#666]'}`}>{course.title}</span>
-            <span className={`font-mono text-xs ${mutedText}`}>{course.units}u</span>
+            <span className="shrink-0">{statusIcon(course.status)}</span>
+            <span className={`font-mono font-bold shrink-0 ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>
+              {course.code}
+            </span>
+            <span className={`flex-1 ${darkMode ? 'text-[#aaa]' : 'text-[#555]'}`}>
+              {course.title}
+            </span>
+            <span className={`font-mono text-[12px] shrink-0 ${darkMode ? 'text-[#666]' : 'text-[#999]'}`}>
+              {course.units}u
+            </span>
             {course.grade && (
-              <span className="font-mono text-xs font-medium px-2 py-0.5 rounded-md bg-[#2ecc71]/10 text-[#2ecc71]">{course.grade}</span>
+              <span className="font-mono text-[12px] font-bold px-2 py-0.5 rounded-md bg-[#2ecc71]/15 text-[#2ecc71] shrink-0">
+                {course.grade}
+              </span>
             )}
             <button
               onClick={(e) => {
@@ -286,7 +312,7 @@ function RequirementBucket({ bucket, darkMode, onEditCourse, borderCls, mutedTex
                   payload: { bucketId: bucket.id, courseId: course.id },
                 });
               }}
-              className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-[#e74c3c]/10"
+              className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-[#e74c3c]/10 shrink-0"
             >
               <X size={14} className="text-[#e74c3c]/60 hover:text-[#e74c3c]" />
             </button>
@@ -297,10 +323,10 @@ function RequirementBucket({ bucket, darkMode, onEditCourse, borderCls, mutedTex
           <div>
             <button
               onClick={() => setShowAssign(!showAssign)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-lg w-full text-sm border border-dashed transition-all
+              className={`flex items-center gap-2 px-3 py-2.5 rounded-lg w-full text-[13px] border border-dashed transition-all
                 ${darkMode
-                  ? 'border-[#2a2a2a] text-[#666] hover:border-[#e67e22]/40 hover:text-[#999]'
-                  : 'border-[#e5e5e5] text-[#999] hover:border-[#e67e22]/40 hover:text-[#666]'
+                  ? 'border-[#333] text-[#666] hover:border-[#e67e22]/40 hover:text-[#999]'
+                  : 'border-[#ddd] text-[#999] hover:border-[#e67e22]/40 hover:text-[#666]'
                 }
               `}
             >
@@ -309,20 +335,20 @@ function RequirementBucket({ bucket, darkMode, onEditCourse, borderCls, mutedTex
             </button>
 
             {showAssign && (
-              <div className={`mt-2 rounded-lg border overflow-hidden ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`}>
+              <div className={`mt-2 rounded-lg border overflow-hidden ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e0e0e0]'}`}>
                 <div className="p-3">
                   <input
                     type="text"
                     placeholder="Search courses..."
                     value={assignSearch}
                     onChange={e => setAssignSearch(e.target.value)}
-                    className={`w-full px-3 py-2 rounded-lg text-sm border ${borderCls} ${darkMode ? 'bg-[#222] text-[#e8e8e8] placeholder-[#666]' : 'bg-[#f5f5f5] text-[#1a1a1a] placeholder-[#999]'} focus:outline-none focus:ring-2 focus:ring-[#e67e22]/30`}
+                    className={`w-full px-3 py-2 rounded-lg text-[13px] border ${border} ${darkMode ? 'bg-[#222] text-[#e8e8e8] placeholder-[#555]' : 'bg-[#f5f5f5] text-[#1a1a1a] placeholder-[#aaa]'} focus:outline-none focus:ring-2 focus:ring-[#e67e22]/30`}
                     autoFocus
                   />
                 </div>
-                <div className="max-h-48 overflow-y-auto px-2 pb-2">
+                <div className="max-h-52 overflow-y-auto px-2 pb-2">
                   {availableCourses.length === 0 ? (
-                    <p className={`text-sm px-3 py-3 text-center ${mutedText}`}>No matching courses found</p>
+                    <p className={`text-[13px] px-3 py-4 text-center ${darkMode ? 'text-[#666]' : 'text-[#999]'}`}>No matching courses found</p>
                   ) : (
                     availableCourses.slice(0, 15).map(course => (
                       <button
@@ -335,14 +361,20 @@ function RequirementBucket({ bucket, darkMode, onEditCourse, borderCls, mutedTex
                           setShowAssign(false);
                           setAssignSearch('');
                         }}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left transition-colors
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] text-left transition-colors
                           ${darkMode ? 'hover:bg-[#222]' : 'hover:bg-[#f5f5f5]'}
                         `}
                       >
-                        {statusIcon(course.status)}
-                        <span className={`font-mono text-xs font-semibold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>{course.code}</span>
-                        <span className={`truncate ${mutedText}`}>{course.title}</span>
-                        <span className={`font-mono text-xs ml-auto ${mutedText}`}>{course.units}u</span>
+                        <span className="shrink-0">{statusIcon(course.status)}</span>
+                        <span className={`font-mono font-bold shrink-0 ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>
+                          {course.code}
+                        </span>
+                        <span className={`flex-1 ${darkMode ? 'text-[#888]' : 'text-[#666]'}`}>
+                          {course.title}
+                        </span>
+                        <span className={`font-mono text-[12px] shrink-0 ${darkMode ? 'text-[#666]' : 'text-[#999]'}`}>
+                          {course.units}u
+                        </span>
                       </button>
                     ))
                   )}

@@ -32,8 +32,8 @@ export default function Planner({ onEditCourse }) {
     c => !c.semester || c.status === 'wishlist'
   );
 
-  const cardCls = `rounded-lg border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`;
-  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e5e5e5]';
+  const cardCls = `rounded-xl border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e0e0e0]'}`;
+  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e0e0e0]';
   const mutedText = darkMode ? 'text-[#666]' : 'text-[#999]';
 
   function handleDrop(e, semesterName) {

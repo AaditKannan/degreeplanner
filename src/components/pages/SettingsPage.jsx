@@ -13,8 +13,8 @@ export default function SettingsPage() {
   const courses = Object.values(state.courses);
   const completedUnits = courses.filter(c => c.status === 'completed').reduce((s, c) => s + c.units, 0);
 
-  const cardCls = `rounded-lg border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`;
-  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e5e5e5]';
+  const cardCls = `rounded-xl border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e0e0e0]'}`;
+  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e0e0e0]';
   const btnCls = `w-full flex items-center gap-4 px-5 py-4 rounded-lg border text-sm transition-all ${borderCls} ${darkMode ? 'hover:bg-[#222]' : 'hover:bg-[#f5f5f5]'}`;
   const mutedText = darkMode ? 'text-[#666]' : 'text-[#999]';
   const secondaryText = darkMode ? 'text-[#999]' : 'text-[#666]';

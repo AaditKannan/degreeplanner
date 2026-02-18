@@ -30,11 +30,11 @@ export default function App() {
     <div className={`min-h-screen ${darkMode ? 'bg-[#111] text-[#e8e8e8]' : 'bg-[#fafafa] text-[#1a1a1a]'}`}>
       <Sidebar />
 
-      <div className="lg:ml-[240px] flex flex-col min-h-screen">
+      <div className="lg:ml-[260px] flex flex-col min-h-screen">
         <TopBar onQuickAdd={() => openModal()} />
 
-        <main className="flex-1 px-5 py-6 sm:px-8 lg:px-10 overflow-x-hidden">
-          <div className="max-w-[1100px] mx-auto">
+        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 overflow-x-hidden">
+          <div className="max-w-[1200px] mx-auto w-full">
             {activePage === 'dashboard' && <Dashboard onEditCourse={openModal} />}
             {activePage === 'requirements' && <Requirements onEditCourse={openModal} />}
             {activePage === 'schedule' && <Schedule onEditCourse={openModal} />}

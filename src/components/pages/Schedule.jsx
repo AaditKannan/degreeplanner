@@ -68,8 +68,8 @@ export default function Schedule({ onEditCourse }) {
     return conflictSet;
   }, [blocks]);
 
-  const cardCls = `rounded-lg border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e5e5e5]'}`;
-  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e5e5e5]';
+  const cardCls = `rounded-xl border ${darkMode ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-[#e0e0e0]'}`;
+  const borderCls = darkMode ? 'border-[#2a2a2a]' : 'border-[#e0e0e0]';
   const mutedText = darkMode ? 'text-[#666]' : 'text-[#999]';
   const secondaryText = darkMode ? 'text-[#999]' : 'text-[#666]';
   const selectCls = `px-4 py-2 rounded-lg border text-sm font-medium ${borderCls} ${darkMode ? 'bg-[#111] text-[#e8e8e8]' : 'bg-[#fafafa] text-[#1a1a1a]'} focus:outline-none focus:ring-2 focus:ring-[#e67e22]/30`;

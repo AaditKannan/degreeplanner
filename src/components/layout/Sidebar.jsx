@@ -21,7 +21,7 @@ export default function Sidebar() {
       {/* Mobile hamburger */}
       <button
         className={`fixed top-4 left-4 z-50 p-2.5 rounded-lg lg:hidden transition-colors
-          ${darkMode ? 'bg-[#1a1a1a] text-[#e8e8e8] hover:bg-[#222]' : 'bg-white text-[#1a1a1a] hover:bg-[#f5f5f5] shadow-sm'}
+          ${darkMode ? 'bg-[#1a1a1a] text-[#e8e8e8] hover:bg-[#222]' : 'bg-white text-[#1a1a1a] hover:bg-[#f5f5f5] shadow-md'}
         `}
         onClick={() => setMobileOpen(!mobileOpen)}
       >
@@ -35,24 +35,31 @@ export default function Sidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 h-full z-40 w-[240px] flex flex-col transition-transform duration-300
-          ${darkMode ? 'bg-[#111]' : 'bg-white'}
+        className={`fixed left-0 top-0 h-full z-40 w-[260px] flex flex-col transition-transform duration-300 border-r
+          ${darkMode ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-[#e0e0e0] shadow-sm'}
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
         {/* Logo area */}
-        <div className={`flex items-center gap-2.5 px-5 h-16`}>
-          <GraduationCap size={20} className="text-[#e67e22]" />
-          <span className={`font-semibold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`} style={{ fontSize: '16px' }}>
-            BearTracks
-          </span>
+        <div className={`flex items-center gap-3 px-6 h-[64px] border-b ${darkMode ? 'border-[#2a2a2a]' : 'border-[#e0e0e0]'}`}>
+          <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${darkMode ? 'bg-[#e67e22]/15' : 'bg-[#e67e22]/10'}`}>
+            <GraduationCap size={20} className="text-[#e67e22]" />
+          </div>
+          <div>
+            <span className={`font-bold text-[16px] leading-tight block ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>
+              BearTracks
+            </span>
+            <span className={`text-[11px] leading-tight block ${darkMode ? 'text-[#666]' : 'text-[#999]'}`}>
+              Degree Planner
+            </span>
+          </div>
         </div>
 
         {/* Nav items */}
-        <nav className="flex-1 py-3 px-3 space-y-0.5">
+        <nav className="flex-1 py-4 px-3 space-y-1">
           <p
-            className={`font-medium uppercase px-3 mb-2.5 ${darkMode ? 'text-[#666]' : 'text-[#999]'}`}
-            style={{ fontSize: '11px', letterSpacing: '0.08em' }}
+            className={`font-semibold uppercase px-3 mb-3 tracking-wider ${darkMode ? 'text-[#555]' : 'text-[#aaa]'}`}
+            style={{ fontSize: '10px' }}
           >
             Navigation
           </p>
@@ -66,19 +73,18 @@ export default function Sidebar() {
                   dispatch({ type: 'SET_PAGE', payload: item.id });
                   setMobileOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-all duration-150
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[14px] font-medium transition-all duration-150
                   ${isActive
                     ? darkMode
-                      ? 'bg-[#e67e22]/10 text-[#e67e22]'
-                      : 'bg-[#e67e22]/10 text-[#e67e22]'
+                      ? 'bg-[#e67e22]/12 text-[#e67e22]'
+                      : 'bg-[#e67e22]/8 text-[#d35400]'
                     : darkMode
-                      ? 'text-[#666] hover:text-[#999] hover:bg-[#1a1a1a]'
+                      ? 'text-[#888] hover:text-[#ccc] hover:bg-[#1a1a1a]'
                       : 'text-[#666] hover:text-[#1a1a1a] hover:bg-[#f5f5f5]'
                   }
                 `}
-                style={{ fontSize: '13px' }}
               >
-                <Icon size={17} strokeWidth={isActive ? 2 : 1.5} />
+                <Icon size={18} strokeWidth={isActive ? 2 : 1.5} />
                 <span>{item.label}</span>
               </button>
             );
@@ -86,7 +92,7 @@ export default function Sidebar() {
         </nav>
 
         {/* Bottom section */}
-        <div className={`px-5 py-4 border-t ${darkMode ? 'border-[#2a2a2a]' : 'border-[#e5e5e5]'} space-y-3`}>
+        <div className={`px-5 py-5 border-t ${darkMode ? 'border-[#2a2a2a]' : 'border-[#e0e0e0]'} space-y-4`}>
           <GpaDisplay />
           <UnitCounter />
         </div>
@@ -115,10 +121,10 @@ function GpaDisplay() {
 
   return (
     <div className="flex items-center justify-between">
-      <span className={`font-medium ${darkMode ? 'text-[#999]' : 'text-[#666]'}`} style={{ fontSize: '11px' }}>
+      <span className={`text-[12px] font-medium ${darkMode ? 'text-[#888]' : 'text-[#777]'}`}>
         Cumulative GPA
       </span>
-      <span className={`font-mono font-bold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`} style={{ fontSize: '13px' }}>
+      <span className={`font-mono font-bold text-[15px] ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>
         {gpa}
       </span>
     </div>
@@ -138,14 +144,14 @@ function UnitCounter() {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className={`font-medium ${darkMode ? 'text-[#999]' : 'text-[#666]'}`} style={{ fontSize: '11px' }}>
+        <span className={`text-[12px] font-medium ${darkMode ? 'text-[#888]' : 'text-[#777]'}`}>
           Units Progress
         </span>
-        <span className={`font-mono font-semibold ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`} style={{ fontSize: '11px' }}>
+        <span className={`font-mono font-semibold text-[12px] ${darkMode ? 'text-[#e8e8e8]' : 'text-[#1a1a1a]'}`}>
           {Math.round(completed + inProgress)} / {total}
         </span>
       </div>
-      <div className={`h-1.5 rounded-full overflow-hidden ${darkMode ? 'bg-[#222]' : 'bg-[#e5e5e5]'}`}>
+      <div className={`h-2 rounded-full overflow-hidden ${darkMode ? 'bg-[#222]' : 'bg-[#e5e5e5]'}`}>
         <div
           className="h-full rounded-full transition-all duration-700 ease-out"
           style={{ width: `${pct}%`, background: 'linear-gradient(90deg, #e67e22, #d35400)' }}
